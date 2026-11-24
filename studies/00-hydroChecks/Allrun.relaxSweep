@@ -1,0 +1,30 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Study 00, part 2: convergence of the capillary relaxation time with mesh
+# resolution and curvature smoothing (no field, D0 = 0.049, end time 0.2).
+# Theory (small deformation, lambda = 1): tau = 2.1875 mu a/gamma = 0.219.
+#
+# Usage:  ./Allrun.relaxSweep          (19 cores in total)
+# Env:    SOLVER, PYTHON (see ../tools/runCase.sh)
+#------------------------------------------------------------------------------
+set -e
+cd "${0%/*}" || exit 1
+STUDY=$PWD
+TOOLS=$(cd ../tools && pwd)
+PYTHON=${PYTHON:-python3}
+mkdir -p "$STUDY/runs"
+
+run() {   # cpr smoothing nProcs
+    local name=relaxSweep_cpr$1_s$2
+    "$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/$name" --Ca 0 --cpr "$1" \
+        --endTime 0.2 --writeInterval 0.01 --np "$3" --smoothing "$2" > /dev/null
+    INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/$name" "$3"
+}
+
+run 20 0 2 &
+run 20 2 2 &
+run 20 4 2 &
+run 40 4 3 &
+run 80 0 5 &
+run 80 2 5 &
+wait

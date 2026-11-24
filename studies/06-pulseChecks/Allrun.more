@@ -1,0 +1,6 @@
+#!/bin/bash
+# Study 06, second set: conductivity ratio 1e5, electrodes at 20 radii, steady field at three
+# resolutions. MINJOBS=0: a run starts, and keeps running, only while one core stays free.
+cd "${0%/*}" || exit 1
+mkdir -p runs
+MINJOBS=${MINJOBS:-0} ../tools/pool.sh jobsMore.txt

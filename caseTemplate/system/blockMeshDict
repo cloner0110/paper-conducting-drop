@@ -1,0 +1,172 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.1.0                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version         2.0;
+    format          ascii;
+    class           dictionary;
+    object          blockMeshDict;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Axisymmetric 2-degree wedge, x = axis of symmetry (field direction),
+// y = radial, z = wedge direction.
+//
+// Electrodes at x = -1 and x = 1, i.e. 10 drop radii (R = 0.1) from the
+// drop centre, so that confinement does not bias the comparison with the
+// unbounded small-deformation theory.
+//
+// Static mesh: a uniform block of 0.4 x 0.2 around the drop with
+// dx = 0.0025 (40 cells per radius), graded blocks outside it.
+// (dynamicRefineFvMesh splits wedge cells in all three directions, which
+// makes the case diverge, so adaptive refinement is not used.)
+
+convertToMeters 1;
+
+x0      -1;
+x1      -0.2;
+x2       0.2;
+x3       1;
+
+// tan(1 deg) times the radial position
+zIn      0.003491013;   // r = 0.2
+zInNeg  -0.003491013;
+zOut     0.017455065;   // r = 1
+zOutNeg -0.017455065;
+
+nAx      40;            // each outer axial block
+nAxIn    160;           // inner axial block
+nRIn     80;            // inner radial block
+nROut    40;            // outer radial block
+g        26.9;          // first cell 0.0025, growth 1.088 over 0.8
+gInv     0.0372;
+
+vertices
+(
+    // axis (r = 0)
+    ($x0 0 0)                   // 0
+    ($x1 0 0)                   // 1
+    ($x2 0 0)                   // 2
+    ($x3 0 0)                   // 3
+
+    // r = 0.2, -z side
+    ($x0 0.2 $zInNeg)         // 4
+    ($x1 0.2 $zInNeg)         // 5
+    ($x2 0.2 $zInNeg)         // 6
+    ($x3 0.2 $zInNeg)         // 7
+
+    // r = 0.2, +z side
+    ($x0 0.2 $zIn)              // 8
+    ($x1 0.2 $zIn)              // 9
+    ($x2 0.2 $zIn)              // 10
+    ($x3 0.2 $zIn)              // 11
+
+    // r = 1, -z side
+    ($x0 1 $zOutNeg)          // 12
+    ($x1 1 $zOutNeg)          // 13
+    ($x2 1 $zOutNeg)          // 14
+    ($x3 1 $zOutNeg)          // 15
+
+    // r = 1, +z side
+    ($x0 1 $zOut)               // 16
+    ($x1 1 $zOut)               // 17
+    ($x2 1 $zOut)               // 18
+    ($x3 1 $zOut)               // 19
+);
+
+blocks
+(
+    // next to the axis (r = 0 .. 0.2)
+    hex (0 4 8 0 1 5 9 1)       ($nRIn 1 $nAx)    simpleGrading (1 1 $gInv)
+    hex (1 5 9 1 2 6 10 2)      ($nRIn 1 $nAxIn)  simpleGrading (1 1 1)
+    hex (2 6 10 2 3 7 11 3)     ($nRIn 1 $nAx)    simpleGrading (1 1 $g)
+
+    // outer (r = 0.2 .. 1)
+    hex (4 12 16 8 5 13 17 9)   ($nROut 1 $nAx)   simpleGrading ($g 1 $gInv)
+    hex (5 13 17 9 6 14 18 10)  ($nROut 1 $nAxIn) simpleGrading ($g 1 1)
+    hex (6 14 18 10 7 15 19 11) ($nROut 1 $nAx)   simpleGrading ($g 1 $g)
+);
+
+edges
+(
+);
+
+boundary
+(
+    front
+    {
+        type wedge;
+        faces
+        (
+            (0 1 5 4)
+            (1 2 6 5)
+            (2 3 7 6)
+            (4 5 13 12)
+            (5 6 14 13)
+            (6 7 15 14)
+        );
+    }
+    back
+    {
+        type wedge;
+        faces
+        (
+            (0 8 9 1)
+            (1 9 10 2)
+            (2 10 11 3)
+            (8 16 17 9)
+            (9 17 18 10)
+            (10 18 19 11)
+        );
+    }
+    domainWall
+    {
+        type patch;
+        faces
+        (
+            (12 13 17 16)
+            (13 14 18 17)
+            (14 15 19 18)
+        );
+    }
+    floor
+    {
+        type patch;
+        faces
+        (
+            (0 4 8 0)
+            (4 12 16 8)
+        );
+    }
+    top
+    {
+        type patch;
+        faces
+        (
+            (3 7 11 3)
+            (7 15 19 11)
+        );
+    }
+    axis
+    {
+        type empty;
+        faces
+        (
+            (0 1 1 0)
+            (1 2 2 1)
+            (2 3 3 2)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //

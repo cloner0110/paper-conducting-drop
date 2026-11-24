@@ -1,0 +1,192 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Peak deformation under a single pulse}
+\label{sec:peakDeformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Subsection "Response to one pulse" written 2026-11-21 from the two pulse runs of
+% studies/05-forcedChecks. Subsections "Runs and regression model" and "Peak deformation and safe
+% pulses" written 2026-11-24 with the final model (100 runs of studies/07-pulseMap; data on
+% smartsimet in pulseDeformationPaper/02-pulseMap). The plan is in plan.md.
+
+\subsection{Response to one pulse}
+\label{sec:pd_response}
+
+% Runs pulseA and pulseB of studies/05-forcedChecks (level-set curvature, N = 40, 40 cells per
+% radius, conductivity ratio 1e4). Values read from D.csv, which is sampled every 0.05 t_ic:
+%   pulseA  Ca_E 0.4, Oh 0.1, lambda 0.1, t_p 1.25 t_ic   D(t_p) = 0.374, D_max = 0.445 at 1.80 t_ic,
+%           D = 0.046 at 3.2 t_ic (end of the run)
+%   pulseB  Ca_E 0.4, Oh 1,   lambda 0.1, t_p 3 t_ic      D(t_p) = 0.340, D_max = 0.347 at 3.15 t_ic,
+%           D = 0.115 at 5.5 t_ic (end of the run)
+% Figure: figures/scripts/plotPulseResponse.py. Views rendered with ParaView 6 on smartsimet by
+% studies/tools/renderDrop.py (surface of revolution of the 0.5 contour, coloured by rhoE, the same
+% colour range in both cases) and stored in figures/snapshots.
+
+\noindent
+Figure~\ref{fig:pulseResponse} shows the response of the drop to two pulses of the same strength, $\CaE = 0.4$, with $\lambda = 0.1$. This strength is above the static threshold, so the drop would break if the field stayed on. Both pulses are short enough that the drop does not break.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/pulseResponse.pdf}
+\caption{Response of the drop to one pulse with $\CaE = 0.4$ and $\lambda = 0.1$. (a) and (b) Deformation against time for $\Oh = 0.1$ with $\tp = 1.25\,\tic$ and for $\Oh = 1$ with $\tp = 3\,\tic$. The field is on in the shaded interval. The circles mark the times of the views below. (c) and (d) Views of the drop in the same two cases, rendered from the simulations at the same scale. The colour is the free charge density at the interface. The views with a grey background are taken while the field is on, and the field points to the right.}
+\label{fig:pulseResponse}
+\end{figure}
+
+\noindent
+In the first case $\Oh = 0.1$ and the pulse lasts $1.25\,\tic$. The deformation is $0.37$ when the field is removed. The drop keeps elongating after that, and the deformation reaches its peak of $0.45$ at $t = 1.8\,\tic$. The liquid is still moving along the axis when the field is removed, and its inertia carries the ends of the drop further. The drop then retracts, and the deformation has fallen to $0.05$ at the end of the run.
+
+\noindent
+In the second case $\Oh = 1$ and the pulse lasts $3\,\tic$. The deformation grows more slowly, and it is $0.34$ when the field is removed. It peaks at $0.35$ shortly afterwards and then decreases. Viscosity damps the motion in this case, and the peak deformation is close to the deformation at the end of the pulse.
+
+\noindent
+Figure~\ref{fig:pulseResponse}(c) and (d) show the drop at six times in each case. While the field is on the two ends of the drop carry charges of opposite sign, which the field pulls apart. The charge has left the interface in the first view after the pulse, and the drop moves on without any electric force. In the inertial case the drop is close to a cylinder with rounded ends at its peak, and at $t = 2.5\,\tic$, while it retracts, it is slightly thinner at its middle than near its ends. In the viscous case it stays close to a spheroid. The ends of the drop stay rounded in both cases.
+
+\noindent
+The two cases show why the outcome of a pulse is taken as the peak deformation over the whole run. For the inertial drop the deformation at the end of the pulse underestimates the peak.
+
+\subsection{Runs and regression model}
+\label{sec:pd_surrogate}
+
+% Runs and scripts: studies/07-pulseMap (design.py, surrogate.py, collect.py, results.csv,
+% model.json, leaveOneOut.csv, testPredictions.csv). Every number of this subsection and of the
+% next one is printed by studies/07-pulseMap/paperNumbers.py into paperNumbers.txt, or stands
+% in model.json. Figures: figures/scripts/plotSurrogate.py.
+% Sets: batch00 (m000-m039, Latin hypercube, seed 20261123): 33 with a peak, 7 left the range.
+%       batch01 (m040-m054): 10 with a peak, 5 left the range. Placed with the first model, which
+%       still held the runs that had left the range at D = 0.45.
+%       batch02 (m055-m069): 12 with a peak, 1 left the range (m057), 2 set aside (m069: threads
+%       from the ends; m060: sheet at the equator). Column "shed" of results.csv.
+%       test00 (t000-t014, random, seed 20261124): 13 with a peak (9 below 0.1), 2 left the range.
+%       test01 (t015-t029, random with a predicted peak of 0.1 to 0.4, seed 20261125): 15 with a peak.
+% Final model (2026-11-24): 55 runs, target ln D_max,
+%   kernel 3.41**2 * Matern(length_scale=[1.85, 2.26, 20, 1.52], nu=2.5) + WhiteKernel(0.00369).
+%   Leave-one-out, first set (33 runs): ln D 0.0182, D 0.0329, ratio 0.0386, ln ratio 0.0390.
+%   Leave-one-out, all 55 runs: rms 0.0245, largest 0.10.
+%   Test: test00 0.0034 / 0.0067 / 0.059; test01 0.0095 / 0.0300 / 0.038; both 0.0073 / 0.0300 / 0.049
+%   (rms, largest, rms as a fraction of D_max); rms of error/std 0.48.
+%   Test error against the runs in the fit: 33 runs 0.0237, 43 runs 0.0183, 55 runs 0.0073.
+%   Runs that left the range, prediction at the stop: 12 of 15 above 0.40; the others 0.37, 0.34, 0.35.
+% 9 Ca_E/16 for a conducting drop in a weak field: reference to be checked by the authors.
+
+\noindent
+Each run of the map is one pulse applied to a spherical drop at rest. A run is stopped once the deformation has fallen below its largest value after the end of the pulse, and it lasts $\tp + 3\,\tic$ at most. A run is also stopped when the half-length of the drop exceeds $1.9\,a$, because the uniform block of the mesh ends at $2a$. The drop is still elongating at that instant, so the peak deformation of such a run is not known. The pulse is then said to leave the range of the map. In the runs that left the range the deformation at the stop was between $0.44$ and $0.48$, and the largest peak deformation of the other runs is $0.44$. The map therefore covers peak deformations up to about $0.4$.
+
+\noindent
+The first $40$ runs were placed by a Latin hypercube \citep{McKay1979LHS} in the four inputs, on the scales of Table~\ref{tab:ranges}. Such a design covers the range of every input evenly and needs no knowledge of the outcome. Of these runs, $33$ gave a peak deformation and $7$ left the range. Two further sets of $15$ runs were then placed with the regression model described below, fitted to the runs already made. The pulses of the second set were those with the largest standard deviation of the predicted peak, among the pulses with a predicted peak below $0.4$. At that stage the runs that had left the range were kept in the fit with a deformation of $0.45$. Five pulses of the second set left the range, and the runs that leave the range were taken out of the fit afterwards, because the value given to them is not a result of the runs. The pulses of the third set were those with the largest standard deviation relative to the predicted peak, with five pulses in each of three bands of the predicted peak between $0.08$ and $0.35$. One pulse of the third set left the range.
+
+\noindent
+In two other runs of the third set the drop did not stay whole. In one of them, with $\CaE = 0.20$, $\Oh = 0.055$ and a pulse of $9.8\,\tic$, the ends of the drop became pointed at the peak, and a thread of liquid one cell wide then left each end along the axis while the field was still on. In the other, with $\CaE = 0.43$, $\Oh = 2.7$ and $\lambda = 0.014$, a sheet of liquid one cell thick left the drop at its equator, and the deformation stopped growing. The mesh does not resolve these features, and the two runs are not used. Such a run is detected by comparing the lengths $L$ and $B$ of Section~\ref{sec:method_deformation} with the same lengths obtained from the amount of drop liquid in the row of cells on the axis and in the two columns of cells at the equator. The two measures differ by more than $0.02\,a$ in these two runs and by at most $0.013\,a$ in all the others. In total, $55$ of the $70$ runs gave a peak deformation and are used for the regression.
+
+\noindent
+The regression model is a Gaussian process \citep{Rasmussen2006GPML}. It treats the unknown function as a random function, and a kernel states how closely its values at two points are related, depending on the distance between the points. Conditioned on the runs, the model gives a mean and a standard deviation at any point. The mean is used as the prediction, and the standard deviation measures its uncertainty. The four inputs are mapped to the interval from zero to one, on the scales of Table~\ref{tab:ranges}. The kernel is a Mat\'ern kernel with smoothness parameter $5/2$ and one length scale per input, and a constant noise term is added to it. The variance, the four length scales and the noise are found by maximising the likelihood of the runs with scikit-learn \citep{Pedregosa2011Scikit}.
+
+\noindent
+The fitted quantity is $\ln D_{\max}$. The peak deformation of the runs lies between $0.003$ and $0.44$, and the logarithm gives weakly and strongly deformed drops a similar weight in the fit. Three other choices were compared with it on the first set of runs, which fills the ranges evenly. They are $D_{\max}$ itself, its ratio to the steady deformation $9\,\CaE/16$ of a conducting drop in a weak field \citep{allanMason1962}, and the logarithm of this ratio. Each run was predicted from a model fitted to the other runs of the set. The rms error of this leave-one-out prediction of $D_{\max}$ was $0.018$ for $\ln D_{\max}$ and between $0.033$ and $0.039$ for the three other choices. In the final model the length scales on the scaled inputs are $1.9$ for $\CaE$, $2.3$ for $\Oh$ and $1.5$ for $\tp/\tic$, and the length scale for $\lambda$ is at the largest value allowed, $20$. All of them are longer than the range of the input, so the model varies slowly along every input.
+
+\noindent
+The accuracy of the model is measured on $30$ runs that were not used for the fit. The first $15$ are pulses drawn at random in the ranges of Table~\ref{tab:ranges}. Two of them left the range. Nine of the other $13$ have a peak deformation below $0.1$, because most pulses in these ranges deform the drop little. The other $15$ test pulses were therefore drawn at random among the pulses for which the model predicted a peak between $0.1$ and $0.4$, and all of them gave a peak deformation. The first test set was also used to decide that the runs that leave the range are kept out of the fit, so only the second set is independent of all choices made for the model.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Error of the peak deformation of the regression model on the test runs with a known peak. The model is fitted to $55$ runs, and the test runs were not used for the fit. The first set is drawn at random in the ranges of Table~\ref{tab:ranges}, and the second among the pulses with a predicted peak of $0.1$ to $0.4$.}
+\label{tab:surrogate}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{l c c c c}
+\toprule
+Test pulses & Runs & rms error & Largest error & rms error / $D_{\max}$ \\
+\midrule
+Random & $13$ & $0.003$ & $0.007$ & $6\%$ \\
+Predicted peak of $0.1$ to $0.4$ & $15$ & $0.010$ & $0.030$ & $4\%$ \\
+Both sets & $28$ & $0.007$ & $0.030$ & $5\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+Table~\ref{tab:surrogate} gives the errors on the two test sets. The rms error of the peak deformation is $0.003$ on the random pulses and $0.010$ on the pulses with a moderate to large peak, and it is $4\%$ to $6\%$ of the peak deformation. For comparison, the peak deformation of the test pulse of Section~\ref{sec:ver_forced} changed by $0.005$ between $30$ and $40$ cells per radius. The largest error, $0.030$, belongs to a pulse with $\CaE = 0.21$, $\Oh = 0.058$ and $\tp = 2.4\,\tic$. This pulse is at the static threshold, where the peak deformation rises steeply with the pulse strength.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/surrogateTest.pdf}
+\caption{Accuracy of the regression model. (a) Peak deformation of the model against that of the runs. Each run of the fit is predicted by a model fitted without it, and the test runs are predicted by the final model. (b) The rms error of the peak deformation on the $28$ test runs against the number of runs used for the fit, taken in the order in which they were made. The dashed lines mark the ends of the first and second sets of runs.}
+\label{fig:surrogateTest}
+\end{figure}
+
+\noindent
+Figure~\ref{fig:surrogateTest}(a) compares the model with the runs. The runs of the fit are shown with their leave-one-out prediction, which has an rms error of $0.025$. This is larger than the error on the test runs, because many runs of the second and third sets lie at the edges of the ranges, where a run that is left out has few neighbours. Figure~\ref{fig:surrogateTest}(b) shows how the error on the test runs falls as runs are added. It is $0.024$ with the $33$ runs of the first set, $0.018$ when the second set is added and $0.007$ with all $55$ runs. On the test runs the rms of the error divided by the standard deviation of the model is $0.5$. The standard deviation therefore overestimates the error by a factor of about two.
+
+\noindent
+The $15$ runs that left the range give one more check. A pulse cut at the time at which such a run was stopped already brings the drop to a deformation of at least $0.44$, so the model should predict a large peak for it. The predicted peak is above $0.4$ for $12$ of the $15$ pulses, and between $0.34$ and $0.37$ for the other three. The model can therefore underestimate the peak at the edge of the range, and a pulse with a predicted peak above about $0.3$ should be taken as close to that edge.
+
+\subsection{Peak deformation and safe pulses}
+\label{sec:pd_map}
+
+% Numbers from studies/07-pulseMap/paperNumbers.txt (final model, lambda = 0.1 unless stated).
+% In the two figures the model is replaced by its running maximum over shorter pulses of the
+% same strength (plotSurrogate.py); the largest change is 0.013 in D_max, at Oh = 0.1.
+% Peak after the pulse: 72 of the 83 runs with a known peak (fit and test runs together).
+% Ratio D_max / D(t_p) for pulses shorter than 1.5 t_ic: median 1.56 (Oh 0.05-0.15, 22 runs),
+%   1.44 (0.15-0.5, 11 runs), 1.17 (0.5-1.5, 11 runs), 1.21 (1.5-3, 5 runs).
+% Run m048: Ca_E 0.183, Oh 0.132, lambda 0.012, t_p 9.69: D_max 0.2297 at t = 2.70 t_ic.
+% The deformation 0.30 of the longest stable drop follows from the aspect ratio 1.9 of
+% Taylor (1964): AUTHOR TO CHECK.
+
+\noindent
+Figure~\ref{fig:peakAgainstPulse} shows the peak deformation given by the model against the pulse length, for four pulse strengths and for $\Oh = 0.1$ and $\Oh = 1$, with $\lambda = 0.1$. A longer pulse of the same strength cannot give a smaller peak, because the drop goes through the same states up to the end of the shorter pulse and the field only elongates it further. The model does not know this, and at $\Oh = 0.1$ its prediction falls by up to $0.013$ along the pulse length for long pulses. In Figures~\ref{fig:peakAgainstPulse} and~\ref{fig:safePulses} the prediction is therefore replaced by its largest value over all shorter pulses of the same strength.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/peakAgainstPulse.pdf}
+\caption{Peak deformation of the regression model against the pulse length for four pulse strengths and $\lambda = 0.1$, at (a) $\Oh = 0.1$ and (b) $\Oh = 1$. The bands are one standard deviation of the model on either side, which is about twice its rms error on the test runs. A curve ends where the predicted peak passes $0.4$.}
+\label{fig:peakAgainstPulse}
+\end{figure}
+
+\noindent
+For short pulses the peak deformation grows with the pulse length at every strength. For the two strengths below the static threshold it then levels off. At $\Oh = 0.1$ the peak no longer changes for pulses longer than about $3\,\tic$ at $\CaE = 0.1$ and about $4\,\tic$ at $\CaE = 0.2$. The drop then reaches its largest elongation while the field is still on, and what happens afterwards does not change the peak. In the run with $\CaE = 0.18$, $\Oh = 0.13$ and $\tp = 9.7\,\tic$, for example, the peak of $0.23$ was reached at $t = 2.7\,\tic$. At $\Oh = 1$ the peak deformation is still rising at $\tp = 10\,\tic$, because the viscous drop approaches its steady shape slowly.
+
+\noindent
+The level reached under a long pulse depends on the Ohnesorge number. At $\CaE = 0.1$ and $\tp = 10\,\tic$ the model gives $0.069$ for $\Oh = 1$, which equals the steady deformation of Section~\ref{sec:ver_forced}, and $0.098$ for $\Oh = 0.1$. The inertial drop overshoots its steady shape, and the peak is the top of this overshoot. For the two strengths above the static threshold the peak deformation keeps rising with the pulse length until it leaves the range. At $\CaE = 0.4$ it passes $0.4$ at $\tp = 1.2\,\tic$ for $\Oh = 0.1$ and at $\tp = 4.1\,\tic$ for $\Oh = 1$.
+
+\noindent
+The peak comes after the end of the pulse in $72$ of the $83$ runs with a known peak. For pulses shorter than $1.5\,\tic$ the median ratio of the peak deformation to the deformation at the end of the pulse is $1.56$ for $\Oh$ below $0.15$, and about $1.2$ for $\Oh$ above $0.5$. The deformation at the end of the pulse is therefore a poor measure of what a short pulse does to a drop, above all for an inertial drop.
+
+\noindent
+The viscosity ratio has a smaller effect than the other three inputs. For the pulses with a predicted peak between $0.05$ and $0.4$, the peak deformation at $\lambda = 1$ is always below that at $\lambda = 0.01$, and the difference is $22\%$ of the peak in the median. A more viscous drop responds more slowly, as the time constant of Equation~\eqref{eq:tauES} indicates, and it has deformed less when the pulse ends. A model fitted without the viscosity ratio has an rms error of $0.017$ on the test runs instead of $0.007$, so this effect is resolved by the runs.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/safePulses.pdf}
+\caption{Lines of equal peak deformation of the regression model in the plane of pulse length and pulse strength, for $\lambda = 0.1$, at (a) $\Oh = 0.1$ and (b) $\Oh = 1$. The pulses below and to the left of a line keep the peak deformation below the value of that line. In the shaded region the predicted peak is above $0.4$. The dotted line is the static threshold, $\CaE = 0.21$.}
+\label{fig:safePulses}
+\end{figure}
+
+\noindent
+Figure~\ref{fig:safePulses} shows lines of equal peak deformation in the plane of pulse length and pulse strength. A pulse below and to the left of a line keeps the peak deformation below the value of that line, so each line bounds the safe pulses for the limit $D_s$ equal to that value. The largest limit shown, $D_s = 0.3$, is close to the deformation of the longest stable drop in a steady field, whose length is $1.9$ times its breadth \citep{taylor1964}.
+
+\noindent
+Each line has two parts. For long pulses it tends to a fixed strength, and weaker pulses are safe whatever their length. At $\Oh = 0.1$ and for pulses up to $10\,\tic$ this strength is $\CaE = 0.10$ for $D_s = 0.1$, $0.16$ for $D_s = 0.2$ and $0.20$ for $D_s = 0.3$. At $\Oh = 1$ it is $0.13$, $0.20$ and $0.24$. The inertial drop tolerates a weaker steady field, because it overshoots. For short pulses the line rises steeply, and a pulse stronger than the static threshold is safe when it is short enough. Table~\ref{tab:safePulses} lists the longest safe pulse for four strengths above the threshold.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Longest pulse, $\tp/\tic$, that keeps the peak deformation of the regression model below the limit $D_s$, for $\lambda = 0.1$.}
+\label{tab:safePulses}
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{c c c c c c c}
+\toprule
+ & \multicolumn{3}{c}{$\Oh = 0.1$} & \multicolumn{3}{c}{$\Oh = 1$} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+$\CaE$ & $D_s = 0.1$ & $D_s = 0.2$ & $D_s = 0.3$ & $D_s = 0.1$ & $D_s = 0.2$ & $D_s = 0.3$ \\
+\midrule
+$0.25$ & $0.49$ & $1.01$ & $1.64$ & $1.50$ & $3.76$ & $8.04$ \\
+$0.30$ & $0.41$ & $0.81$ & $1.23$ & $1.20$ & $2.60$ & $4.47$ \\
+$0.40$ & $0.31$ & $0.61$ & $0.89$ & $0.88$ & $1.82$ & $2.88$ \\
+$0.50$ & $0.24$ & $0.48$ & $0.69$ & $0.66$ & $1.36$ & $2.16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+At $\Oh = 0.1$ the longest safe pulse is close to inversely proportional to the pulse strength. The product $\CaE\,\tp/\tic$ at the limit lies between $0.12$ and $0.13$ for $D_s = 0.1$ and between $0.24$ and $0.25$ for $D_s = 0.2$, for all four strengths of Table~\ref{tab:safePulses}. For $D_s = 0.3$ it lies between $0.35$ and $0.41$. The electric stress scales with $\CaE$ and acts for the time $\tp$, so this product measures the momentum that the pulse gives to the liquid. A strong and short pulse on an inertial drop thus acts through the product of its strength and its length, and the drop reaches its peak after the pulse has ended. At $\Oh = 1$ the product at the limit is not constant. For $D_s = 0.2$ it falls from $0.94$ at $\CaE = 0.25$ to $0.68$ at $\CaE = 0.5$. For the pulses of Table~\ref{tab:safePulses} the longest safe pulse at $\Oh = 1$ is $2.7$ to $4.9$ times that at $\Oh = 0.1$.

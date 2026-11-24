@@ -1,0 +1,39 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Study 00: hydrodynamic checks with no electric field (task 1.0).
+#   static_s0, static_s2   drop at rest, curvature smoothing 0 and 2 passes:
+#                          parasitic currents and spurious deformation
+#   relax_*                drop released from r = a0 (1 + 0.067 P2), D0 = 0.049:
+#                          relaxation time against the small-deformation value
+#                          tau = (mu a/gamma)(2 lam + 3)(19 lam + 16)/(40 (lam + 1))
+#                          = 0.219 for lam = 1; time-step and smoothing effect
+#
+# Usage:  ./Allrun [nProcsPerCase]   (default 4, five cases run together)
+# Env:    SOLVER, PYTHON (see ../tools/runCase.sh)
+#------------------------------------------------------------------------------
+set -e
+cd "${0%/*}" || exit 1
+STUDY=$PWD
+TOOLS=$(cd ../tools && pwd)
+PYTHON=${PYTHON:-python3}
+NP=${1:-4}
+mkdir -p "$STUDY/runs"
+
+setup() {   # name endTime smoothing capFactor
+    "$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/$1" --Ca 0 --cpr 40 \
+        --endTime "$2" --writeInterval 0.02 --np "$NP" \
+        --smoothing "$3" --capFactor "$4" > /dev/null
+}
+
+setup static_s0      0.2 0 0.5
+setup static_s2      0.2 2 0.5
+setup relax_s0_c0.5  0.4 0 0.5
+setup relax_s0_c0.25 0.4 0 0.25
+setup relax_s2_c0.5  0.4 2 0.5
+
+"$TOOLS/runCase.sh" "$STUDY/runs/static_s0" "$NP" &
+"$TOOLS/runCase.sh" "$STUDY/runs/static_s2" "$NP" &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_s0_c0.5" "$NP" &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_s0_c0.25" "$NP" &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_s2_c0.5" "$NP" &
+wait

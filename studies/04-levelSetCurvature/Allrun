@@ -1,0 +1,39 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Study 04: level-set curvature (curvatureModel levelSet), no electric field.
+# The two tests that the interFoam curvature failed in study 00:
+#   static_cpr20, static_cpr40   drop at rest to t = 0.2
+#   relax_cpr20, relax_cpr40     relaxation from D0 = 0.049 to t = 0.4
+#                                (theory: tau = 0.219 for lambda = 1)
+#
+# Usage:  ./Allrun [tag] [levelSet entries]
+#         tag is appended to the run names, and the entries go into the levelSet
+#         sub-dictionary, for example
+#             ./Allrun _n30 "nRedistanceIter 30;"
+# Env:    SOLVER (a build with the levelSet option), PYTHON
+#------------------------------------------------------------------------------
+set -e
+cd "${0%/*}" || exit 1
+STUDY=$PWD
+TOOLS=$(cd ../tools && pwd)
+PYTHON=${PYTHON:-python3}
+TAG=$1
+LS=$2
+mkdir -p "$STUDY/runs"
+
+setup() {   # name cpr endTime
+    "$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/$1$TAG" --Ca 0 --cpr "$2" \
+        --endTime "$3" --writeInterval 0.01 --np 2 --curvature levelSet \
+        --levelSet "$LS" > /dev/null
+}
+
+setup static_cpr20 20 0.2
+setup static_cpr40 40 0.2
+setup relax_cpr20  20 0.4
+setup relax_cpr40  40 0.4
+
+"$TOOLS/runCase.sh" "$STUDY/runs/static_cpr20$TAG" 2 &
+"$TOOLS/runCase.sh" "$STUDY/runs/static_cpr40$TAG" 2 &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_cpr20$TAG" 2 &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_cpr40$TAG" 2 &
+wait

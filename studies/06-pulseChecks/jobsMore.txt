@@ -1,0 +1,10 @@
+# Study 06, second set (2026-11-22). Level-set curvature, 40 redistance steps.
+# Pulse A at 30 cells per radius with the conductivity ratio 1e5, and with the electrodes and the
+# outer boundary at 20 radii instead of 10.
+# Steady field: Ca_E 0.1, Oh 0.5, lambda 1, field kept on to 12 t_ic, at 20, 30 and 40 cells per
+# radius. The steady deformation is compared with the spheroid model of Taylor (1964), 0.0694.
+python3 ../tools/setupCase.py runs/pulseA_cpr30_K1e5 --Ca 0.4 --Oh 0.1 --lam 0.1 --sgmD 1e7 --cpr 30 --tpIc 1.25 --tendIc 3.2 --writeIc 0.05 --sgmC 100 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/pulseA_cpr30_K1e5 1
+python3 ../tools/setupCase.py runs/pulseA_cpr30_far20 --Ca 0.4 --Oh 0.1 --lam 0.1 --sgmD 1e6 --cpr 30 --outer 20 --tpIc 1.25 --tendIc 3.2 --writeIc 0.05 --sgmC 100 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/pulseA_cpr30_far20 1
+python3 ../tools/setupCase.py runs/steady_cpr20 --Ca 0.1 --Oh 0.5 --lam 1 --sgmD 1e6 --cpr 20 --tendIc 12 --writeIc 0.2 --sgmC 100 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/steady_cpr20 1
+python3 ../tools/setupCase.py runs/steady_cpr30 --Ca 0.1 --Oh 0.5 --lam 1 --sgmD 1e6 --cpr 30 --tendIc 12 --writeIc 0.2 --sgmC 100 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/steady_cpr30 1
+python3 ../tools/setupCase.py runs/steady_cpr40 --Ca 0.1 --Oh 0.5 --lam 1 --sgmD 1e6 --cpr 40 --tendIc 12 --writeIc 0.2 --sgmC 100 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/steady_cpr40 1

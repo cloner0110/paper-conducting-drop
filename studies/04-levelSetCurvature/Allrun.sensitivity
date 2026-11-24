@@ -1,0 +1,33 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Study 04, part 2: which level-set setting controls the relaxation time.
+# Relaxation from D0 = 0.049 to t = 0.4 at 20 cells per radius, one core each.
+#
+#   base        default settings (width 1.5 h, 15 redistance steps, Heaviside delta)
+#   dAlpha      interface delta from the volume fraction
+#   w1          half-width 1.0 h
+#   n40         40 redistance steps
+#   dAlpha_n40  both
+#
+# Usage:  ./Allrun.sensitivity
+# Env:    SOLVER (a build with the levelSet and deltaFrom options), PYTHON
+#------------------------------------------------------------------------------
+set -e
+cd "${0%/*}" || exit 1
+STUDY=$PWD
+TOOLS=$(cd ../tools && pwd)
+PYTHON=${PYTHON:-python3}
+mkdir -p "$STUDY/runs"
+
+run() {   # name "levelSet entries"
+    "$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/sens_$1" --Ca 0 --cpr 20 \
+        --endTime 0.4 --writeInterval 0.01 --np 1 --curvature levelSet \
+        --levelSet "$2" > /dev/null
+    INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/sens_$1" 1 &
+}
+
+run dAlpha     "deltaFrom volumeFraction;"
+run w1         "widthCoeff 1.0;"
+run n40        "nRedistanceIter 40;"
+run dAlpha_n40 "deltaFrom volumeFraction; nRedistanceIter 40;"
+wait

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*
+
+# macOS
+.DS_Store
+
+# LaTeX build products (the PDF is built from the source)
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/article.pdf
+
+# Run folders: keep only the parameters, the deformation history and the stop reason.
+# Fields, meshes and logs of OpenFOAM cases are not stored.
+studies/*/runs/*/*
+!studies/*/runs/*/D*.csv
+!studies/*/runs/*/caseParameters
+!studies/*/runs/*/stopReason

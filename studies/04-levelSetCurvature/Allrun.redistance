@@ -1,0 +1,40 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Study 04, part 3: more redistance steps (the sensitivity runs showed that the
+# quality of the distance function sets the relaxation time).
+#
+#   relax_cpr40_n40       relaxation at 40 cells per radius, 40 steps, to t = 0.4
+#   static_cpr40_n40      drop at rest, 40 cells per radius, 40 steps, to t = 0.2
+#   static_cpr20_n40      drop at rest, 20 cells per radius, 40 steps, to t = 0.2
+#   relax_cpr20_n40_long  relaxation at 20 cells per radius, 40 steps, to t = 1.0
+#                         (does D go to zero or past it?)
+#   relax_cpr20_n80       relaxation at 20 cells per radius, 80 steps, to t = 0.4
+#
+# Usage:  ./Allrun.redistance
+# Env:    SOLVER (a build with the levelSet option), PYTHON
+#------------------------------------------------------------------------------
+set -e
+cd "${0%/*}" || exit 1
+STUDY=$PWD
+TOOLS=$(cd ../tools && pwd)
+PYTHON=${PYTHON:-python3}
+mkdir -p "$STUDY/runs"
+
+setup() {   # name cpr endTime np nIter
+    "$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/$1" --Ca 0 --cpr "$2" \
+        --endTime "$3" --writeInterval 0.01 --np "$4" --curvature levelSet \
+        --levelSet "nRedistanceIter $5;" > /dev/null
+}
+
+setup relax_cpr40_n40      40 0.4 4 40
+setup static_cpr40_n40     40 0.2 2 40
+setup static_cpr20_n40     20 0.2 1 40
+setup relax_cpr20_n40_long 20 1.0 1 40
+setup relax_cpr20_n80      20 0.4 1 80
+
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_cpr40_n40" 4 &
+"$TOOLS/runCase.sh" "$STUDY/runs/static_cpr40_n40" 2 &
+"$TOOLS/runCase.sh" "$STUDY/runs/static_cpr20_n40" 1 &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_cpr20_n40_long" 1 &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relax_cpr20_n80" 1 &
+wait

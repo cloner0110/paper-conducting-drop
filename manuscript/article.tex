@@ -1,0 +1,149 @@
+\documentclass[sn-mathphys,Numbered]{sn-jnl}% Math and Physical Sciences Reference Style
+% Template of the actuator-line paper (~/gate/paper-fluid-beam-coupling-ALM), which follows
+% https://github.com/philipcardiff/paper-monolithic-fsi. The sections are separate files, so
+% the class can be switched once the journal is chosen.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{mathtools}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{geometry}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{color,soul}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\geometry
+{
+a4paper,
+textwidth=15cm,
+textheight=24cm,
+}
+\usepackage{setspace}
+% Half a line between paragraphs, so that a new paragraph is visible even
+% though every body paragraph starts flush left with \noindent.
+\setlength{\parskip}{0.5\baselineskip}
+% \usepackage{lineno}
+% \linenumbers
+
+\graphicspath{{figures/}}
+
+% Unicode characters emitted by bibliography exports under pdfLaTeX
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{FB01}{fi}
+\DeclareUnicodeCharacter{FB02}{fl}
+
+\sethlcolor{yellow}
+
+% Notation
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\CaE}{\mathit{Ca}_E}
+\newcommand{\Oh}{\mathit{Oh}}
+\newcommand{\tic}{t_{ic}}
+\newcommand{\tp}{t_p}
+\newcommand{\bu}{\bm{u}}
+\newcommand{\bE}{\bm{E}}
+\newcommand{\pb}{p_b}
+\newcommand{\kc}{\kappa_C}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+% Title of 2026-11-20 for the interDielectricFoam paper (proposal, to be confirmed by the author).
+% Options:
+%  1. (used) Peak deformation of a conducting drop under a single electric pulse: OpenFOAM
+%     simulations and a Gaussian-process surrogate
+%  2. ...: leaky-dielectric volume-of-fluid simulations and a machine-learning surrogate
+%  3. Safe electric pulses for a conducting drop: peak deformation from OpenFOAM simulations and
+%     Gaussian-process regression
+% The title of the earlier Basilisk draft is in archive-basilisk/article.tex.
+\title[Peak deformation of a conducting drop under a single electric pulse]{Peak deformation of a conducting drop under a single electric pulse: OpenFOAM simulations and a Gaussian-process surrogate}
+
+\author*[1]{\fnm{Amirhossein} \sur{Taran}}\email{amirhossein.taran@ucd.ie}
+\author[2]{\fnm{Mehran} \sur{Dabirian}}
+
+\affil[1]{\orgdiv{School of Mechanical and Materials Engineering}, \orgname{University College Dublin}, \orgaddress{\country{Ireland}}}
+\affil[2]{\orgdiv{Department of Mechanical Engineering}, \orgname{Sari Branch, Islamic Azad University}, \orgaddress{\city{Sari}, \country{Iran}}}
+
+\abstract{\unboldmath
+Pulsed electric fields are used to merge water drops in oil, and a pulse that is too strong or too long breaks the drops instead. This work gives the peak deformation of a conducting drop under a single rectangular pulse as a function of the electric capillary number, the Ohnesorge number, the viscosity ratio and the pulse length, for pulses that do not break the drop. The simulations use interDielectricFoam, a leaky-dielectric volume-of-fluid solver written by the authors in OpenFOAM. With the curvature of interFoam a slightly deformed drop does not return to a sphere, and a curvature taken from a level set that is re-distanced with enough steps removes this error. A Gaussian-process regression is fitted to the logarithm of the peak deformation, and part of the simulations are placed where the regression is least certain. With $55$ simulations in the fit, the model predicts $28$ further simulations with an rms error of $0.007$ in the deformation. The peak usually comes after the end of the pulse, and for a short pulse on a drop with a small Ohnesorge number it is about $1.6$ times the deformation at the end of the pulse. Weak pulses are safe whatever their length. The strength below which this holds is lower for an inertial drop than for a viscous one, because the inertial drop overshoots its steady shape. Stronger pulses are safe only when short. For an inertial drop the longest safe pulse is inversely proportional to the electric capillary number, so the safe pulses are those below a fixed value of the squared field times the pulse length.
+}
+
+\keywords{Electrohydrodynamics, Drop deformation, Pulsed electric field, Electrocoalescence, Leaky-dielectric model, Volume of fluid, Level set, OpenFOAM, Machine learning, Gaussian process regression}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{sections/introduction.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{sections/problem.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{sections/method.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{sections/verification.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{sections/peakDeformation.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{sections/discussion.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{sections/conclusions.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\backmatter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bmhead{Data availability}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Repository of the paper (created by the author on 2026-11-24, private at that time): it holds the
+% source of this paper, the figure scripts, the case template, the scripts of the studies, the job
+% lists, the table of the runs and the deformation history of every run. Fields and meshes are
+% not stored. The solver is in its own repository. Both must be public (or archived with a DOI)
+% before submission, and the solver repository must hold the version used here.
+\noindent
+The cases of this work, the scripts that set them up, run them and post-process them, the deformation history and the outcome of the $100$ runs, the regression script and the source of this paper are available at \url{https://github.com/cloner0110/paper-conducting-drop}. The solver interDielectricFoam is available at \url{https://github.com/cloner0110/interDielectricFoam}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bmhead{Conflict of interest statement}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent
+The authors have no conflicts to disclose.
+
+\bibliography{bibliography}
+
+\end{document}

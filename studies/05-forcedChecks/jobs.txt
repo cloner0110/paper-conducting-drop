@@ -1,0 +1,7 @@
+# Study 05: response to a field with the level-set curvature (40 redistance steps).
+# Conducting drop: conductivity ratio 1e4, permittivity ratio 2. One core per run.
+# pulseA, pulseB: pulses below the critical length; peak deformation.
+# step: field kept on at Ca_E = 0.1; steady deformation and response time.
+python3 ../tools/setupCase.py runs/pulseA --Ca 0.4 --Oh 0.1 --lam 0.1 --sgmD 1e6 --sgmC 100 --cpr 40 --tpIc 1.25 --tendIc 3.2 --writeIc 0.05 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/pulseA 1
+python3 ../tools/setupCase.py runs/pulseB --Ca 0.4 --Oh 1 --lam 0.1 --sgmD 1e6 --sgmC 100 --cpr 40 --tpIc 3 --tendIc 5.5 --writeIc 0.05 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/pulseB 1
+python3 ../tools/setupCase.py runs/step --Ca 0.1 --Oh 3.1623 --lam 1 --sgmD 1e6 --sgmC 100 --cpr 30 --tendIc 20 --writeIc 0.2 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/step 1

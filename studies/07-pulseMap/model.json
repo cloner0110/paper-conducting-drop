@@ -1,0 +1,66 @@
+{
+ "target": "log",
+ "runsFit": 55,
+ "runsLeftRange": 13,
+ "runsShed": [
+  "m060",
+  "m069"
+ ],
+ "leaveOneOutFirstSet": {
+  "D": {
+   "rms": 0.03289648766446872,
+   "largest": 0.10709281531767051,
+   "rmsFraction": 0.990784248309635
+  },
+  "ratio": {
+   "rms": 0.038578174366745537,
+   "largest": 0.12092385497828217,
+   "rmsFraction": 0.4374119535641163
+  },
+  "log": {
+   "rms": 0.01817054663234024,
+   "largest": 0.05868025069282168,
+   "rmsFraction": 0.23960417661081918
+  },
+  "logratio": {
+   "rms": 0.03901532611150567,
+   "largest": 0.14886480894751186,
+   "rmsFraction": 0.30200047382549455
+  }
+ },
+ "leaveOneOut": {
+  "rms": 0.024543865432638427,
+  "largest": 0.10148775213468164,
+  "rmsFraction": 0.1987154922165691
+ },
+ "kernel": "3.41**2 * Matern(length_scale=[1.85, 2.26, 20, 1.52], nu=2.5) + WhiteKernel(noise_level=0.00369)",
+ "Fit runs that left the range": {
+  "runs": 13,
+  "predictedAboveEdge": 10
+ },
+ "Test runs that left the range": {
+  "runs": 2,
+  "predictedAboveEdge": 2
+ },
+ "test00": {
+  "runs": 13,
+  "rms": 0.003393913253556682,
+  "largest": 0.006683105027715713,
+  "rmsFraction": 0.059320588493862604,
+  "rmsErrorOverStd": 0.549602690906224
+ },
+ "test01": {
+  "runs": 15,
+  "rms": 0.009509925377139546,
+  "largest": 0.030049523806633116,
+  "rmsFraction": 0.037602834333496295,
+  "rmsErrorOverStd": 0.4137591380087443
+ },
+ "testAll": {
+  "runs": 28,
+  "rms": 0.007334659947873037,
+  "largest": 0.030049523806633116,
+  "rmsFraction": 0.04890067049607584,
+  "rmsErrorOverStd": 0.48161817628378745
+ }
+}

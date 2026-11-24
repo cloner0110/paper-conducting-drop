@@ -1,0 +1,26 @@
+\section{Discussion}
+\label{sec:discussion}
+
+% Written 2026-11-24 from Section 5 (numbers in studies/07-pulseMap/paperNumbers.txt).
+% The dimensional form of the product follows from the definitions of Ca_E and t_ic:
+%   Ca_E t_p / t_ic = eps_c E^2 t_p / sqrt(rho_c gamma a).  AUTHOR TO CHECK.
+
+\noindent
+The results separate the pulses into two kinds. A pulse that is weak enough is safe whatever its length, and the strength below which this holds depends on the Ohnesorge number. For the limit $D_s = 0.3$ it is $\CaE = 0.20$ at $\Oh = 0.1$ and $0.24$ at $\Oh = 1$, for pulses up to $10\,\tic$. The static threshold of about $0.21$ is therefore not a safe bound for an inertial drop under a field that is switched on suddenly, because the drop overshoots its steady shape. \citet{lanauze2013} found such an overshoot in the small-deformation problem with inertia. A stronger pulse is safe only when it is short enough, and its longest safe length falls as the strength rises.
+
+\noindent
+For an inertial drop the limit on a strong pulse takes a simple form. At $\Oh = 0.1$ the product $\CaE\,\tp/\tic$ at the limit is nearly independent of the strength, and it is about $1.2\,D_s$ for $D_s = 0.1$ and $0.2$. With the definitions of Section~\ref{sec:problem_groups} this product is
+\begin{equation}
+\CaE\,\frac{\tp}{\tic} = \frac{\varepsilon_c E^2\,\tp}{\sqrt{\rho_c \gamma a}},
+\label{eq:impulse}
+\end{equation}
+so the safe pulses of a given drop are those below a fixed value of $E^2 \tp$. Doubling the field shortens the longest safe pulse by a factor of four. The pulse then acts as an impulse. It sets the liquid in motion, and the drop reaches its peak after the field has been removed, as in Figure~\ref{fig:pulseResponse}(a). This also explains why the deformation at the end of the pulse is a poor measure for such drops. At $\Oh = 1$ the drop deforms while the field is on and stops soon after it is removed, the product at the limit is no longer constant, and the longest safe pulse is $2.7$ to $4.9$ times that at $\Oh = 0.1$.
+
+\noindent
+The levelling of the peak deformation with the pulse length has the same origin as in the oscillator model of \citet{vivacqua2016}. Once the pulse is longer than the time the drop needs to reach its largest elongation under the field, the rest of the pulse does not change the peak. For an inertial drop this time is $3\,\tic$ to $4\,\tic$ in the present results. Pulses longer than this are equivalent to a steady field as far as the peak deformation is concerned. The oscillator model is linear, and it has no static threshold. The present simulations add the behaviour near and above that threshold, where the peak deformation rises steeply with the strength.
+
+\noindent
+The regression needed few simulations. A model fitted to $55$ runs predicts the peak deformation with an rms error of $0.007$, which is close to the effect of the mesh on the simulations themselves. Fitting the logarithm of the peak deformation nearly halved the leave-one-out error on the first set of runs, compared with fitting the peak deformation itself. The second and third sets of runs, which were placed with the model, reduced the error on the test runs from $0.024$ to $0.007$. The present runs do not show how much of this gain comes from the placement and how much from the larger number of runs. Two limits of the model were also seen. Its standard deviation overestimates its error by a factor of about two. It does not know that the peak deformation cannot fall when the pulse is lengthened, and this was imposed afterwards on its predictions.
+
+\noindent
+The results hold within the assumptions of the model. The drop is isolated, uncharged and axisymmetric, the two liquids have the same density, and the drop is a conductor. The pulse is rectangular, and the field is switched on and off instantly. The map covers peak deformations up to about $0.4$, and it says nothing about how a drop breaks under a pulse that leaves this range. The model can underestimate the peak close to the edge of the range. In one run with a long pulse just below the static threshold and a small Ohnesorge number the ends of the drop became pointed and shed liquid, although the peak deformation was $0.36$. A limit of $D_s = 0.3$ or less excludes this pulse, but the present mesh does not resolve pointed ends, and the map should be used with care for long pulses near the static threshold.

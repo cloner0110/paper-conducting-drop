@@ -1,0 +1,9 @@
+#!/bin/bash
+# Study 07: runs of the map. Usage: ./Allrun <batch>   (for example batch00)
+# Runs the jobs of jobs_<batch>.txt through the pool. WATCH=1 stops each run once its peak
+# deformation is known. MINJOBS=1: one run may go while other work fills the machine
+# (the user's decision of 2026-11-22); more runs start only when cores are free.
+cd "${0%/*}" || exit 1
+mkdir -p runs
+export WATCH=1
+MINJOBS=${MINJOBS:-1} ../tools/pool.sh "jobs_$1.txt"

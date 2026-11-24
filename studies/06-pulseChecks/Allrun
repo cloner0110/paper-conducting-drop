@@ -1,0 +1,7 @@
+#!/bin/bash
+# Study 06: checks of the peak deformation. Runs the jobs of jobs.txt through the pool.
+# MINJOBS=0: a run starts only when it leaves one core of the machine free (the user's rule),
+# so the study waits while other work fills the machine. Env: SOLVER, PYTHON.
+cd "${0%/*}" || exit 1
+mkdir -p runs
+MINJOBS=${MINJOBS:-0} ../tools/pool.sh jobs.txt

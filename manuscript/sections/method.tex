@@ -1,0 +1,60 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Numerical method}
+\label{sec:method}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Draft of 2026-11-20 for the interDielectricFoam paper. Sources: src/interDielectricFoam
+% (dielectricEqn.H, UEqn.H, pEqn.H, surfaceTensionForce.H, levelSetCoupledMixture),
+% src/dielectricVoF/setDeltaT.H, Tutorial/dielectricDroplet and studies/tools/setupCase.py.
+
+\noindent
+Equations~\eqref{eq:momentum} to \eqref{eq:charge} are solved with interDielectricFoam, a solver written by the authors with the open-source finite-volume library OpenFOAM. It extends the two-phase solver interFoam \citep{deshpande2012}. The two liquids are described by one set of equations on a fixed mesh, and the volume fraction $\alpha$ of the drop liquid marks the interface. The volume fraction is advected with a bounded algebraic scheme and an interface-compression flux, and the pressure and the velocity are coupled with the PIMPLE algorithm, with three pressure corrections per time step.
+
+\subsection{Electric problem}
+\label{sec:method_electric}
+
+\noindent
+The charge density and the potential are advanced after each update of the volume fraction. The charge is convected with the flow, which gives an intermediate value $q^*$. Ohmic conduction is then treated implicitly and combined with Gauss's law. Writing the conduction step as $q^{n+1} = q^* + \Delta t\, \nabla \cdot (K \nabla \phi^{n+1})$ and replacing $q^{n+1}$ with Gauss's law gives one equation for the new potential,
+\begin{equation}
+\nabla \cdot \left[ \left( \varepsilon + \Delta t\, K \right) \nabla \phi^{n+1} \right] = - q^*,
+\label{eq:implicitCharge}
+\end{equation}
+after which the charge density follows from Gauss's law with the same face coefficients. The conduction step therefore sets no limit on the time step, and a drop that is $10^4$ times more conducting than the surrounding liquid is computed at the time step of the flow.
+
+\noindent
+The permittivity and the conductivity are blended from the values of the two liquids with the volume fraction, in cells and on faces by the same rule. The harmonic mean is used for both. The electric force is evaluated on the cell faces as $q E_n - \tfrac{1}{2} |\bE|^2\, \partial \varepsilon / \partial n$, where $E_n$ is the component of the field normal to the face. This is the divergence of the Maxwell stress of Equation~\eqref{eq:maxwell} written as a force density. It enters the pressure equation together with the surface tension force, so that the two forces and the pressure gradient are discretised in the same way.
+
+\subsection{Surface tension}
+\label{sec:method_tension}
+
+\noindent
+Surface tension is included as a force $\gamma \kappa \nabla \alpha$ concentrated at the interface \citep{brackbill1992}. In interFoam the curvature $\kappa$ is computed from the volume fraction itself, which changes from zero to one over a few cells. Section~\ref{sec:ver_curvature} shows that this curvature cannot drive the relaxation of a slightly deformed drop. The curvature is therefore taken from a level set, following the simple coupling of volume-of-fluid and level-set methods of \citet{albadawi2013} as implemented by \citet{taran2026interLevelSetFoam}.
+
+\noindent
+At each time step a signed distance $d$ to the interface is rebuilt from the volume fraction. It is seeded as $d_0 = (2\alpha - 1)\, 0.75\,h$, where $h$ is the cell size at the interface, and it is then moved towards a distance function by $N$ explicit steps of
+\begin{equation}
+\frac{\partial d}{\partial \tilde{t}} = \mathrm{sign}(d_0) \left( 1 - |\nabla d| \right),
+\label{eq:redistance}
+\end{equation}
+with a pseudo-time step of $0.1\,h$. The curvature is $\kappa = -\nabla \cdot (\nabla d / |\nabla d|)$, and the force is $\gamma \kappa \nabla H$, where $H$ is a smoothed step function of $d$ with a half-width of $1.5\,h$. The volume fraction still carries the mass and the material properties, so the level set changes only the geometry of the surface tension force. The number of steps $N$ matters. Section~\ref{sec:ver_curvature} shows that $N = 40$ is needed, and this value is used throughout.
+
+\subsection{Time step}
+\label{sec:method_timestep}
+
+\noindent
+The time step is adapted so that the Courant number stays below $0.5$, and below $0.25$ at the interface. Surface tension is explicit, so the time step is also kept below half of the capillary limit $\sqrt{\bar{\rho}\, h^3 / (2 \pi \gamma)}$, where $\bar{\rho}$ is the mean density \citep{brackbill1992,dennerVanWachem2015}. In the cases of this work the capillary limit is the stricter one, and it sets the cost of a run.
+
+\subsection{Domain, mesh and boundary conditions}
+\label{sec:method_domain}
+
+\noindent
+The problem is axisymmetric, and it is solved on a wedge of the meridian plane that is one cell thick. The axis $x$ runs along the field and $r$ is the radial coordinate, with the centre of the drop at the origin. The domain is $-10a \le x \le 10a$ and $0 \le r \le 10a$, with the two electrodes at $x = \pm 10a$. A block $|x| \le 2a$, $r \le 2a$ around the drop has a uniform cell size of $a/40$. Outside this block the cells grow by at most $10\%$ from one cell to the next. The mesh has $27\,378$ cells. Section~\ref{sec:ver_forced} gives the effect of the cell size on the peak deformation.
+
+\noindent
+The potential is fixed on the two electrodes. One is kept at zero and the other at the value that gives the field $E$ between them while the pulse is on, and at zero afterwards. The outer radial boundary has zero normal gradient of the potential and of the velocity, and the electrodes are no-slip walls. Section~\ref{sec:ver_forced} shows that the result does not change when the electrodes and the outer boundary are moved to $20a$.
+
+\subsection{Deformation of the drop}
+\label{sec:method_deformation}
+
+\noindent
+The half-length $L$ is measured on the axis and the equatorial radius $B$ on the plane $x = 0$, both where the volume fraction crosses $0.5$, by linear interpolation between cell centres. The deformation $D$ of Equation~\eqref{eq:deformation} is evaluated every $0.05\,\tic$, and the peak deformation of a run is the largest of these values.

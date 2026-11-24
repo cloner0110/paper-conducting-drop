@@ -1,0 +1,6 @@
+#!/bin/bash
+# Study 05: forced-deformation checks. Runs the jobs of jobs.txt through the pool, which keeps
+# the machine uncrowded (see ../tools/pool.sh). Env: SOLVER, PYTHON.
+cd "${0%/*}" || exit 1
+mkdir -p runs
+../tools/pool.sh jobs.txt

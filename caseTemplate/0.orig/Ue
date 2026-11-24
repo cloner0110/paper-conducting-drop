@@ -1,0 +1,53 @@
+	/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.5                                   |
+|   \\  /    A nd           | Web:      http://www.OpenFOAM.org               |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      gamma;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 2 -3 0 0 -1 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    front
+    {
+        type            wedge;
+    }
+    back
+    {
+        type            wedge;
+    }
+    domainWall
+    {
+        type            zeroGradient;
+    }
+    floor
+    {
+        // Electrode gap is 2, so E = 6.3246/2 = 3.1623 and
+        // Ca_E = eps2*E^2*R/sigma = 1*10*0.1/1 = 1, as before
+        type            fixedValue;
+        value           uniform 6.32455532033676;
+    }
+    top
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    axis
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

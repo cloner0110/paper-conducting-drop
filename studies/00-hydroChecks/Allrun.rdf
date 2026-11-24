@@ -1,0 +1,27 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Study 00, part 3: the RDF curvature model (curvatureModel RDF).
+#   relaxRDF_cpr20, relaxRDF_cpr40   relaxation from D0 = 0.049 to t = 0.2
+#   staticRDF_cpr40                  drop at rest to t = 0.1
+#
+# Usage:  ./Allrun.rdf
+# Env:    SOLVER (a build with the RDF option), PYTHON
+#------------------------------------------------------------------------------
+set -e
+cd "${0%/*}" || exit 1
+STUDY=$PWD
+TOOLS=$(cd ../tools && pwd)
+PYTHON=${PYTHON:-python3}
+mkdir -p "$STUDY/runs"
+
+"$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/relaxRDF_cpr20" --Ca 0 --cpr 20 \
+    --endTime 0.2 --writeInterval 0.01 --np 2 --curvature RDF > /dev/null
+"$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/relaxRDF_cpr40" --Ca 0 --cpr 40 \
+    --endTime 0.2 --writeInterval 0.01 --np 3 --curvature RDF > /dev/null
+"$PYTHON" "$TOOLS/setupCase.py" "$STUDY/runs/staticRDF_cpr40" --Ca 0 --cpr 40 \
+    --endTime 0.1 --writeInterval 0.01 --np 2 --curvature RDF > /dev/null
+
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relaxRDF_cpr20" 2 &
+INIT_EPS=0.067 "$TOOLS/runCase.sh" "$STUDY/runs/relaxRDF_cpr40" 3 &
+"$TOOLS/runCase.sh" "$STUDY/runs/staticRDF_cpr40" 2 &
+wait

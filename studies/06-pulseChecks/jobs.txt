@@ -1,0 +1,9 @@
+# Study 06: checks of the peak deformation before the map. Level-set curvature, 40 redistance steps.
+# Pulse A of study 05 (Ca_E 0.4, Oh 0.1, lambda 0.1, pulse 1.25 t_ic) is the test pulse.
+# Mesh: 20 and 30 cells per radius (40 cells is runs/pulseA of study 05).
+# Conductivity ratio: 1e3 instead of 1e4, at 30 cells per radius.
+# Last job: the step case of study 05 continued from 20 to 40 t_ic for its steady deformation.
+python3 ../tools/setupCase.py runs/pulseA_cpr20 --Ca 0.4 --Oh 0.1 --lam 0.1 --sgmD 1e6 --sgmC 100 --cpr 20 --tpIc 1.25 --tendIc 3.2 --writeIc 0.05 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/pulseA_cpr20 1
+python3 ../tools/setupCase.py runs/pulseA_cpr30 --Ca 0.4 --Oh 0.1 --lam 0.1 --sgmD 1e6 --sgmC 100 --cpr 30 --tpIc 1.25 --tendIc 3.2 --writeIc 0.05 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/pulseA_cpr30 1
+python3 ../tools/setupCase.py runs/pulseA_cpr30_K1e3 --Ca 0.4 --Oh 0.1 --lam 0.1 --sgmD 1e5 --sgmC 100 --cpr 30 --tpIc 1.25 --tendIc 3.2 --writeIc 0.05 --np 1 --curvature levelSet --levelSet "nRedistanceIter 40;" > /dev/null && ../tools/runCase.sh runs/pulseA_cpr30_K1e3 1
+../tools/continueCase.sh ../05-forcedChecks/runs/step 40
