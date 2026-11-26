@@ -2,12 +2,14 @@
 
 Source of the paper, with the cases and the scripts behind every number and figure in it.
 
-Authors: Amirhossein Taran (University College Dublin) and Mehran Dabirian (Islamic Azad
+Authors: Amirhossein Taran (University College Dublin) and Esmail Dabirian (Islamic Azad
 University, Sari Branch).
 
 The simulations use interDielectricFoam, a leaky-dielectric volume-of-fluid solver for
 OpenFOAM v2312. The solver has its own repository:
 https://github.com/cloner0110/interDielectricFoam
+
+All runs of the paper were made with commit `d25e18e` of the solver.
 
 ## What is here
 
