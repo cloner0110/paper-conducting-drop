@@ -3,10 +3,6 @@
 \label{sec:problem}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Draft of 2026-11-19, revised 2026-11-20 for the interDielectricFoam paper: the outcome is the
-% peak deformation, and the schematic shows the domain of the OpenFOAM case (full length of the
-% drop, upper half of the meridian plane). Ranges in Table tab:ranges are the ones used for the runs.
-
 \noindent
 A drop of radius $a$ is suspended in a second, immiscible liquid between two plane electrodes, as sketched in Figure~\ref{fig:schematic}. The drop is initially spherical and at rest, and it carries no net charge. At $t = 0$ a uniform electric field of strength $E$ is applied along the axis of symmetry, and at $t = \tp$ it is removed by grounding both electrodes. The field is therefore a single rectangular pulse of duration $\tp$. Gravity is neglected, and the flow is assumed to remain axisymmetric.
 
@@ -115,10 +111,6 @@ D_{\max} = \max_{t \ge 0} D(t),
 \end{equation}
 which is sought as a function of the four groups of Equation~\eqref{eq:groups}. The maximum is taken over the whole run, because the drop can keep elongating after the field has been removed. A pulse is called safe when $D_{\max}$ stays below a chosen limit $D_s$, and the set of safe pulses follows from the function $D_{\max}(\CaE, \Oh, \lambda, \tp/\tic)$ once it is known. Table~\ref{tab:ranges} lists the ranges covered.
 
-% Ranges: fixed 2026-11-23 before the first set of runs. vivacqua2016: resonance only for Oh below
-% one, from the reading of the accepted manuscript in litReview/B; the definition of their
-% Ohnesorge number is to be checked by the authors against the one used here. mousavi2014:
-% water in sunflower oil of 46.5 mPa s (litReview/B, Section 6).
 \noindent
 The ranges are chosen for water drops in oil. The range of $\CaE$ extends from weak pulses to pulses well above the static threshold. \citet{vivacqua2016} modelled a drop in a pulsed field as a damped oscillator and found resonance only for Ohnesorge numbers below about one, and the range of $\Oh$ covers both sides of this value. Water is less viscous than the oils used in studies of electrocoalescence, such as the sunflower oil of \citet{mousavi2014}, so $\lambda$ is taken between $0.01$ and one. The pulse length runs from a tenth of the inertio-capillary time to ten times this time. The peak deformations covered are those up to about $0.4$, as explained in Section~\ref{sec:pd_surrogate}.
 

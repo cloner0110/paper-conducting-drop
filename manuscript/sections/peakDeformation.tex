@@ -3,23 +3,8 @@
 \label{sec:peakDeformation}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Subsection "Response to one pulse" written 2026-11-21 from the two pulse runs of
-% studies/05-forcedChecks. Subsections "Runs and regression model" and "Peak deformation and safe
-% pulses" written 2026-11-24 with the final model (100 runs of studies/07-pulseMap; data on
-% smartsimet in pulseDeformationPaper/02-pulseMap). The plan is in plan.md.
-
 \subsection{Response to one pulse}
 \label{sec:pd_response}
-
-% Runs pulseA and pulseB of studies/05-forcedChecks (level-set curvature, N = 40, 40 cells per
-% radius, conductivity ratio 1e4). Values read from D.csv, which is sampled every 0.05 t_ic:
-%   pulseA  Ca_E 0.4, Oh 0.1, lambda 0.1, t_p 1.25 t_ic   D(t_p) = 0.374, D_max = 0.445 at 1.80 t_ic,
-%           D = 0.046 at 3.2 t_ic (end of the run)
-%   pulseB  Ca_E 0.4, Oh 1,   lambda 0.1, t_p 3 t_ic      D(t_p) = 0.340, D_max = 0.347 at 3.15 t_ic,
-%           D = 0.115 at 5.5 t_ic (end of the run)
-% Figure: figures/scripts/plotPulseResponse.py. Views rendered with ParaView 6 on smartsimet by
-% studies/tools/renderDrop.py (surface of revolution of the 0.5 contour, coloured by rhoE, the same
-% colour range in both cases) and stored in figures/snapshots.
 
 \noindent
 Figure~\ref{fig:pulseResponse} shows the response of the drop to two pulses of the same strength, $\CaE = 0.4$, with $\lambda = 0.1$. This strength is above the static threshold, so the drop would break if the field stayed on. Both pulses are short enough that the drop does not break.
@@ -45,27 +30,6 @@ The two cases show why the outcome of a pulse is taken as the peak deformation o
 
 \subsection{Runs and regression model}
 \label{sec:pd_surrogate}
-
-% Runs and scripts: studies/07-pulseMap (design.py, surrogate.py, collect.py, results.csv,
-% model.json, leaveOneOut.csv, testPredictions.csv). Every number of this subsection and of the
-% next one is printed by studies/07-pulseMap/paperNumbers.py into paperNumbers.txt, or stands
-% in model.json. Figures: figures/scripts/plotSurrogate.py.
-% Sets: batch00 (m000-m039, Latin hypercube, seed 20261123): 33 with a peak, 7 left the range.
-%       batch01 (m040-m054): 10 with a peak, 5 left the range. Placed with the first model, which
-%       still held the runs that had left the range at D = 0.45.
-%       batch02 (m055-m069): 12 with a peak, 1 left the range (m057), 2 set aside (m069: threads
-%       from the ends; m060: sheet at the equator). Column "shed" of results.csv.
-%       test00 (t000-t014, random, seed 20261124): 13 with a peak (9 below 0.1), 2 left the range.
-%       test01 (t015-t029, random with a predicted peak of 0.1 to 0.4, seed 20261125): 15 with a peak.
-% Final model (2026-11-24): 55 runs, target ln D_max,
-%   kernel 3.41**2 * Matern(length_scale=[1.85, 2.26, 20, 1.52], nu=2.5) + WhiteKernel(0.00369).
-%   Leave-one-out, first set (33 runs): ln D 0.0182, D 0.0329, ratio 0.0386, ln ratio 0.0390.
-%   Leave-one-out, all 55 runs: rms 0.0245, largest 0.10.
-%   Test: test00 0.0034 / 0.0067 / 0.059; test01 0.0095 / 0.0300 / 0.038; both 0.0073 / 0.0300 / 0.049
-%   (rms, largest, rms as a fraction of D_max); rms of error/std 0.48.
-%   Test error against the runs in the fit: 33 runs 0.0237, 43 runs 0.0183, 55 runs 0.0073.
-%   Runs that left the range, prediction at the stop: 12 of 15 above 0.40; the others 0.37, 0.34, 0.35.
-% 9 Ca_E/16 for a conducting drop in a weak field: reference to be checked by the authors.
 
 \noindent
 Each run of the map is one pulse applied to a spherical drop at rest. A run is stopped once the deformation has fallen below its largest value after the end of the pulse, and it lasts $\tp + 3\,\tic$ at most. A run is also stopped when the half-length of the drop exceeds $1.9\,a$, because the uniform block of the mesh ends at $2a$. The drop is still elongating at that instant, so the peak deformation of such a run is not known. The pulse is then said to leave the range of the map. In the runs that left the range the deformation at the stop was between $0.44$ and $0.48$, and the largest peak deformation of the other runs is $0.44$. The map therefore covers peak deformations up to about $0.4$.
@@ -121,16 +85,6 @@ The $15$ runs that left the range give one more check. A pulse cut at the time a
 
 \subsection{Peak deformation and safe pulses}
 \label{sec:pd_map}
-
-% Numbers from studies/07-pulseMap/paperNumbers.txt (final model, lambda = 0.1 unless stated).
-% In the two figures the model is replaced by its running maximum over shorter pulses of the
-% same strength (plotSurrogate.py); the largest change is 0.013 in D_max, at Oh = 0.1.
-% Peak after the pulse: 72 of the 83 runs with a known peak (fit and test runs together).
-% Ratio D_max / D(t_p) for pulses shorter than 1.5 t_ic: median 1.56 (Oh 0.05-0.15, 22 runs),
-%   1.44 (0.15-0.5, 11 runs), 1.17 (0.5-1.5, 11 runs), 1.21 (1.5-3, 5 runs).
-% Run m048: Ca_E 0.183, Oh 0.132, lambda 0.012, t_p 9.69: D_max 0.2297 at t = 2.70 t_ic.
-% The deformation 0.30 of the longest stable drop follows from the aspect ratio 1.9 of
-% Taylor (1964): AUTHOR TO CHECK.
 
 \noindent
 Figure~\ref{fig:peakAgainstPulse} shows the peak deformation given by the model against the pulse length, for four pulse strengths and for $\Oh = 0.1$ and $\Oh = 1$, with $\lambda = 0.1$. A longer pulse of the same strength cannot give a smaller peak, because the drop goes through the same states up to the end of the shorter pulse and the field only elongates it further. The model does not know this, and at $\Oh = 0.1$ its prediction falls by up to $0.013$ along the pulse length for long pulses. In Figures~\ref{fig:peakAgainstPulse} and~\ref{fig:safePulses} the prediction is therefore replaced by its largest value over all shorter pulses of the same strength.

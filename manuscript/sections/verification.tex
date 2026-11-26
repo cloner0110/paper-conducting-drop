@@ -3,22 +3,6 @@
 \label{sec:verification}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Draft of 2026-11-20 for the interDielectricFoam paper.
-% Section "Surface tension with no field": studies/00-hydroChecks (curvature of interFoam) and
-%   studies/04-levelSetCurvature (level-set curvature). Time constants are fits of
-%   D0 exp(-t/tau) with studies/tools/fitRelaxation.py (column tau0/th).
-%   Lengths of the records (case units, tau = 0.21875):
-%     interFoam curvature, 40 cells      t = 0.40   D stalls near 0.034 (D = 0.0382 at t = 0.40)
-%     level set, N = 15, 20 cells        t = 0.40   1.30
-%     level set, N = 15, 40 cells        t = 0.40   1.41   (rerun of 2026-11-24, relax_cpr40_rerun)
-%     level set, N = 40, 20 cells        t = 0.40   0.98
-%     level set, N = 40, 40 cells        t = 0.40   1.02   (rerun of 2026-11-24, relax_cpr40_n40_rerun)
-%   The first runs at 40 cells were stopped early (t = 0.22 and 0.30) and gave 1.33 and 1.02.
-%   All fits now use the record to t = 0.40, which is 1.8 tau.
-% Section "Response to a field": studies/05-forcedChecks (done 2026-11-20) and
-%   studies/06-pulseChecks (both sets done 2026-11-22).
-% Figure: figures/scripts/plotCurvature.py.
-
 \noindent
 The surface tension is tested alone, with a drop and no field, and this test decides which curvature is used. The response of the drop to a field is tested afterwards. All runs use the domain of Section~\ref{sec:method_domain}.
 
@@ -66,47 +50,6 @@ Figure~\ref{fig:curvatureCheck}(b) shows a drop that starts as a sphere. With th
 
 \subsection{Response to a field}
 \label{sec:ver_forced}
-
-% Runs of studies/05-forcedChecks (level-set curvature, N = 40):
-%   step    Ca_E 0.1, Oh 3.16, lambda 1, field on to 20 t_ic, 30 cells per radius
-%           references: Taylor (1964) spheroid model D = 0.0694; time constant against Eq. (tauES)
-%   pulseA  Ca_E 0.4, Oh 0.1, lambda 0.1, t_p 1.25 t_ic, 40 cells per radius
-%   pulseB  Ca_E 0.4, Oh 1,   lambda 0.1, t_p 3 t_ic,    40 cells per radius
-% Results of 2026-11-20 (all three runs finished, volume conserved to 1e-13):
-%   step    D = 0.060 at 20 t_ic and still rising (2.9 tau). Fit of Dss (1 - exp(-t/tau_f)) gives
-%           Dss = 0.067 and tau_f = 1.30 tau. L(t) has small jumps (about 0.005 a) where the tip
-%           crosses cells at 30 cells per radius. The run is continued to 40 t_ic in
-%           studies/06-pulseChecks, so nothing on the steady value is written yet.
-%   pulseA  D(t_p) = 0.374, D_max = 0.445 at 1.80 t_ic, D = 0.046 at 3.2 t_ic
-%   pulseB  D(t_p) = 0.340, D_max = 0.347 at 3.15 t_ic, D = 0.115 at 5.5 t_ic
-%   Internal cross-check with the archived Basilisk runs (not in the paper unless the author
-%   wants it): pulseA 0.38 and about 0.46 at 1.8 t_ic, pulseB 0.34 and about 0.35, step 0.0688
-%   with a time constant of 1.28 tau.
-% Results of studies/06-pulseChecks, first set (2026-11-21), pulseA with one change at a time.
-% Values read from D.csv (sampled every 0.05 t_ic):
-%   cells  Kd/Kc   D(t_p)   D_max    t(D_max)/t_ic   L/a at the peak
-%   20     1e4     0.3603   0.4269   1.75            1.736
-%   30     1e4     0.3685   0.4402   1.85            1.748
-%   40     1e4     0.3736   0.4452   1.80            1.771      (runs/pulseA of study 05)
-%   30     1e3     0.3658   0.4348   1.90            1.725
-%   The differences quoted in the text (0.013, 0.005) are differences of the D_max column.
-%   Cost on one core: 4 min, 16 min and 43 min at 20, 30 and 40 cells.
-%   step continued to 40 t_ic (30 cells, Oh 3.16): D = 0.0652 at 40 t_ic, mean of the last
-%   5 t_ic 0.0650, still rising slowly; fit Dss = 0.0664, tau_f = 1.27 tau. Taylor spheroid 0.0694.
-%   Not used in the text: the steady-field runs below replace it.
-% Results of the second set (2026-11-22), 30 cells per radius unless noted:
-%   pulseA, Kd/Kc = 1e5              D(t_p) = 0.3687   D_max = 0.4409   t(D_max) = 1.85 t_ic
-%   pulseA, electrodes at 20 a       D(t_p) = 0.3681   D_max = 0.4390   t(D_max) = 1.85 t_ic
-%   steady field, Ca_E 0.1, Oh 0.5, lambda 1, D at 12 t_ic (0.5 crossing, as in the paper):
-%       20 cells 0.0694   30 cells 0.0656   40 cells 0.0689
-%     The volume-based measure of deformation.py (columns Lv, Bv, Dv) gives 0.0688, 0.0663, 0.0684,
-%     so the low value at 30 cells is in the solution and not in the way D is measured.
-%     At 20 and 40 cells L/a = 1.098 and B/a = 0.955 to 0.956; at 30 cells B/a = 0.962.
-%   Taylor (1964) spheroid model at Ca_E = 0.1: D = 0.0694. Computed on 2026-11-23 from Taylor's
-%   relation between the field and the aspect ratio; the same script gives the maximum
-%   Ca_E = 0.210 at the aspect ratio 1.86 and D/Ca_E = 9/16 for small D. AUTHOR TO CHECK.
-% Decision of 2026-11-23: the map uses 40 cells per radius (all checks of this section and of
-% Section "Surface tension with no field" exist at 40 cells; the steady value at 30 cells is low).
 
 \noindent
 The response to a field is tested with one pulse, $\CaE = 0.4$, $\Oh = 0.1$, $\lambda = 0.1$ and $\tp = 1.25\,\tic$, which is the inertial case of Figure~\ref{fig:pulseResponse}. The half-length of the drop reaches $1.77\,a$ at the peak, so this pulse brings the drop close to the end of the uniform block of the mesh. Table~\ref{tab:ver_pulse} gives the deformation at the end of the pulse and the peak deformation when the cell size, the conductivity ratio and the distance to the electrodes are changed one at a time.

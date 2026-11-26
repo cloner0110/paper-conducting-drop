@@ -3,10 +3,6 @@
 \label{sec:method}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Draft of 2026-11-20 for the interDielectricFoam paper. Sources: src/interDielectricFoam
-% (dielectricEqn.H, UEqn.H, pEqn.H, surfaceTensionForce.H, levelSetCoupledMixture),
-% src/dielectricVoF/setDeltaT.H, Tutorial/dielectricDroplet and studies/tools/setupCase.py.
-
 \noindent
 Equations~\eqref{eq:momentum} to \eqref{eq:charge} are solved with interDielectricFoam, a solver written by the authors with the open-source finite-volume library OpenFOAM. It extends the two-phase solver interFoam \citep{deshpande2012}. The two liquids are described by one set of equations on a fixed mesh, and the volume fraction $\alpha$ of the drop liquid marks the interface. The volume fraction is advected with a bounded algebraic scheme and an interface-compression flux, and the pressure and the velocity are coupled with the PIMPLE algorithm, with three pressure corrections per time step.
 
