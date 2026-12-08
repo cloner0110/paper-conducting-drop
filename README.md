@@ -23,6 +23,7 @@ All runs of the paper were made with commit `d25e18e` of the solver.
 | `studies/05-forcedChecks/` | The two pulses of the figure of the response to one pulse, and a field that stays on. |
 | `studies/06-pulseChecks/` | Effect of the cell size, the conductivity ratio and the distance to the electrodes. |
 | `studies/07-pulseMap/` | The 100 runs of the map, the regression script and the numbers quoted in the paper. |
+| `studies/08-basiliskCheck/` | The two pulses of study 05 computed with a second code, Basilisk, with its source and results. |
 
 Fields and meshes are not stored, so the repository stays small. Each run folder under
 `studies/*/runs/` keeps only its parameters (`caseParameters`), its deformation history
@@ -71,7 +72,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ## Figures and paper
 
 ```bash
-cd manuscript/figures/scripts && for f in plotCurvature plotPulseResponse plotSurrogate; do ../../../.venv/bin/python $f.py; done
+cd manuscript/figures/scripts && for f in plotCurvature plotCodeComparison plotPulseResponse plotSurrogate plotImpulse; do ../../../.venv/bin/python $f.py; done
 ```
 
 ```bash

@@ -43,7 +43,7 @@ LAM = 0.1                                   # viscosity ratio of the slices
 CASES = ((0.1, r"(a)  $\mathit{Oh} = 0.1$"), (1.0, r"(b)  $\mathit{Oh} = 1$"))
 CURVES = ((0.1, BLUE, None), (0.2, RED, DASH_LONG), (0.3, BLACK, DASH_DOT), (0.4, MAGENTA, DASH_DOTTED))
 LEVELS = ((0.1, BLUE, None), (0.2, RED, DASH_LONG), (0.3, BLACK, DASH_DOT))
-STATIC = 0.21                               # static threshold of a conducting drop
+STATIC = 0.204                              # static threshold of a conducting drop (Dubash and Mestel 2007)
 TP = np.logspace(-1, 1, 161)
 PLAIN = FuncFormatter(lambda v, _: "%g" % v)
 

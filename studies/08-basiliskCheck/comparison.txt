@@ -1,0 +1,26 @@
+pulseA  (peak of interDielectricFoam 0.4452 at 1.80 t_ic)
+   t/t_ic   D here  D Basilisk    diff  diff/peak   L here  L Basilisk  waist
+    0.50   0.0982     0.0932   -0.0049    -1.1%   1.146     1.131     no
+    1.00   0.2770     0.2788   +0.0017     0.4%   1.457     1.454     no
+    1.50   0.4276     0.4385   +0.0109     2.4%   1.787     1.814     no
+    2.00   0.4398     0.4587   +0.0188     4.2%   1.721     1.761     yes
+    2.50   0.3566     0.3878   +0.0312     7.0%   1.515     1.563     yes
+    3.00   0.1523     0.1890   +0.0367     8.2%   1.227     1.282     no
+   largest difference 0.0367 at 3.0 t_ic
+   Basilisk log (B = largest radius): peak 0.4599 at 1.85 t_ic, 0.0147 above the peak here, a lower bound, the drop has a waist
+pulseB  (peak of interDielectricFoam 0.3468 at 3.15 t_ic)
+   t/t_ic   D here  D Basilisk    diff  diff/peak   L here  L Basilisk  waist
+    0.50   0.0466     0.0442   -0.0024    -0.7%   1.067     1.060     no
+    1.00   0.1099     0.1073   -0.0025    -0.7%   1.159     1.153     no
+    1.50   0.1699     0.1685   -0.0014    -0.4%   1.259     1.252     no
+    2.00   0.2291     0.2266   -0.0026    -0.7%   1.365     1.356     no
+    2.50   0.2843     0.2832   -0.0012    -0.3%   1.476     1.468     no
+    3.00   0.3403     0.3404   +0.0001     0.0%   1.602     1.596     no
+    3.50   0.3307     0.3301   -0.0007    -0.2%   1.563     1.558     no
+    4.00   0.2791     0.2815   +0.0024     0.7%   1.454     1.455     no
+    4.50   0.2225     0.2243   +0.0018     0.5%   1.346     1.348     no
+    5.00   0.1638     0.1683   +0.0045     1.3%   1.247     1.251     no
+    5.50   0.1151     0.1192   +0.0040     1.2%   1.168     1.172     no
+   largest difference 0.0045 at 5.0 t_ic
+   Basilisk log (B = largest radius): peak 0.3465 at 3.15 t_ic, -0.0002 above the peak here, same measure, no waist
+written codeComparison.pdf

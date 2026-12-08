@@ -133,3 +133,14 @@ for ds in (0.1, 0.2, 0.3):
         t = [TP[np.where(curve(ca, oh) > ds)[0][0]] for oh in (0.1, 1.0)]
         res.append(t[1] / t[0])
     print("  D_s %.1f: %s" % (ds, "  ".join("%.1f" % v for v in res)))
+
+# peak deformation of the runs against the product Ca_E t_p/t_ic (no regression model);
+# the same numbers are printed by manuscript/figures/scripts/plotImpulse.py
+after = inside & (tmax > X[:, 3])
+prod = X[:, 0] * X[:, 3]
+print("runs with the peak after the pulse: %d; ratio D_max/(Ca_E t_p/t_ic) in bands of Oh:" % after.sum())
+for lo, hi in ((0.0, 0.2), (0.2, 0.6), (0.6, 1.5), (1.5, 9.9)):
+    q = after & (X[:, 1] >= lo) & (X[:, 1] < hi)
+    print("  Oh %.1f to %.1f: %d runs, ratio from %.2f to %.2f, mean %.2f; product from %.3f to %.2f, Ca_E from %.2f to %.2f, t_p from %.2f to %.2f"
+          % (lo, hi, q.sum(), (D[q] / prod[q]).min(), (D[q] / prod[q]).max(), (D[q] / prod[q]).mean(),
+             prod[q].min(), prod[q].max(), X[q, 0].min(), X[q, 0].max(), X[q, 3].min(), X[q, 3].max()))

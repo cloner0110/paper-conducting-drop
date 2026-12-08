@@ -67,3 +67,8 @@ longest safe pulse at Oh = 1 over that at Oh = 0.1:
   D_s 0.1: 3.1  2.9  2.8  2.7
   D_s 0.2: 3.7  3.2  3.0  2.9
   D_s 0.3: 4.9  3.6  3.2  3.1
+runs with the peak after the pulse: 72; ratio D_max/(Ca_E t_p/t_ic) in bands of Oh:
+  Oh 0.0 to 0.2: 27 runs, ratio from 0.61 to 1.03, mean 0.83; product from 0.016 to 0.56, Ca_E from 0.06 to 0.50, t_p from 0.12 to 2.35
+  Oh 0.2 to 0.6: 15 runs, ratio from 0.31 to 0.66, mean 0.48; product from 0.011 to 0.67, Ca_E from 0.06 to 0.49, t_p from 0.20 to 2.26
+  Oh 0.6 to 1.5: 13 runs, ratio from 0.12 to 0.43, mean 0.26; product from 0.023 to 2.49, Ca_E from 0.10 to 0.49, t_p from 0.14 to 9.79
+  Oh 1.5 to 9.9: 17 runs, ratio from 0.07 to 0.23, mean 0.13; product from 0.034 to 3.08, Ca_E from 0.06 to 0.50, t_p from 0.11 to 9.32

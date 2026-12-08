@@ -23,3 +23,7 @@ studies/*/runs/*/*
 !studies/*/runs/*/D*.csv
 !studies/*/runs/*/caseParameters
 !studies/*/runs/*/stopReason
+
+# Basilisk check: the binary and the raw output of the runs are not stored.
+studies/08-basiliskCheck/pulsedDrop
+studies/08-basiliskCheck/basilisk/

@@ -32,7 +32,7 @@ At each time step a signed distance $d$ to the interface is rebuilt from the vol
 \frac{\partial d}{\partial \tilde{t}} = \mathrm{sign}(d_0) \left( 1 - |\nabla d| \right),
 \label{eq:redistance}
 \end{equation}
-with a pseudo-time step of $0.1\,h$. The curvature is $\kappa = -\nabla \cdot (\nabla d / |\nabla d|)$, and the force is $\gamma \kappa \nabla H$, where $H$ is a smoothed step function of $d$ with a half-width of $1.5\,h$. The volume fraction still carries the mass and the material properties, so the level set changes only the geometry of the surface tension force. The number of steps $N$ matters. Section~\ref{sec:ver_curvature} shows that $N = 40$ is needed, and this value is used throughout.
+with a pseudo-time step of $0.1\,h$. The curvature is $\kappa = -\nabla \cdot (\nabla d / |\nabla d|)$, and the force is $\gamma \kappa \nabla H$, where $H$ is a smoothed step function of $d$ with a half-width of $1.5\,h$. The volume fraction still carries the mass and the material properties, so the level set changes only the geometry of the surface tension force. The number of steps $N$ matters. \citet{albadawi2013} set it to the half-width of the smoothed step divided by the pseudo-time step, which gives $N = 15$ with the values above. Section~\ref{sec:ver_curvature} shows that this is too few for a slightly deformed drop and that $N = 40$ is needed, and this value is used throughout.
 
 \subsection{Time step}
 \label{sec:method_timestep}

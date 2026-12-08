@@ -1,0 +1,14 @@
+#!/bin/bash
+# Study 08: the two pulses of studies/05-forcedChecks computed with Basilisk.
+# Conducting drop (R = 1e4, S = 2, harmonic averages), viscosity ratio 0.1, level 9
+# (51 cells per radius at the interface), electrodes at 10 radii. The field is on for
+# t <= tp (in t_ic) and both electrodes are grounded afterwards. The interface is
+# stored every 0.5 t_ic. Each run stops by itself once the drop has relaxed.
+cd "$(dirname "$0")"
+common="level=9 R=1e4 S=2 Kc=3.1623 mix=1 lambda=0.1 dtshape=0.5 autostop=1"
+./runCase.sh basilisk/pulseA $common Oh=0.1 CaE=0.4 tp=1.25 tend=20 &
+./runCase.sh basilisk/pulseB $common Oh=1 CaE=0.4 tp=3 tend=30 &
+wait
+for run in pulseA pulseB; do
+    python3 interfaceDeformation.py basilisk/$run runs/$run
+done

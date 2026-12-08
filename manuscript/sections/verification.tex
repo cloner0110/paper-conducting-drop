@@ -4,7 +4,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \noindent
-The surface tension is tested alone, with a drop and no field, and this test decides which curvature is used. The response of the drop to a field is tested afterwards. All runs use the domain of Section~\ref{sec:method_domain}.
+The surface tension is tested alone, with a drop and no field, and this test decides which curvature is used. The response of the drop to a field is tested afterwards, and it is compared with a second code. All runs use the domain of Section~\ref{sec:method_domain}.
 
 \subsection{Surface tension with no field}
 \label{sec:ver_curvature}
@@ -20,10 +20,10 @@ A drop with $\lambda = 1$ and $\Oh = 3.16$ is released from a slightly prolate s
 \end{figure}
 
 \noindent
-With the curvature of interFoam the drop does not return to a sphere. The deformation falls from $0.049$ to about $0.038$ within $1.8\,\tau$, and it is then almost constant. The relaxation of a slightly deformed drop is driven by the difference between the curvature at its ends and at its equator, which is a small part of the mean curvature. \citet{deshpande2012} found that the curvature of interFoam converges to a value about $10\%$ different from the exact one. The stalled relaxation is consistent with an error of this kind. A solver that holds a deformed drop in place cannot be used for the response to a pulse, because the return of the drop after the pulse is part of the answer.
+With the curvature of interFoam the drop does not return to a sphere. The deformation falls from $0.049$ to about $0.038$ within $1.8\,\tau$, and it is then almost constant. The relaxation of a slightly deformed drop is driven by the difference between the curvature at its ends and at its equator, which is a small part of the mean curvature. \citet{deshpande2012} found that the curvature of interFoam converges to a value about $10\%$ different from the exact one. In their test of a static two-dimensional drop the pressure jump converged to $3.6$ on all meshes, against the exact value of $4$. The stalled relaxation is consistent with an error of this kind. A solver that holds a deformed drop in place cannot be used for the response to a pulse, because the return of the drop after the pulse is part of the answer.
 
 \noindent
-With the level-set curvature the drop returns to a sphere. The speed of the return depends on the number of re-distancing steps $N$ of Equation~\eqref{eq:redistance}. Table~\ref{tab:ver_curvature} gives the time constant of an exponential fit of $D(t)$. With $N = 15$ the relaxation is $30\%$ too slow at $20$ cells per radius and $41\%$ too slow at $40$. The error does not fall when the mesh is refined, so it does not come from the resolution of the flow. With $N = 40$ the fitted time constant is within $2\%$ of the theory at both resolutions. All other runs of this work therefore use $N = 40$.
+With the level-set curvature the drop returns to a sphere. The speed of the return depends on the number of re-distancing steps $N$ of Equation~\eqref{eq:redistance}. Table~\ref{tab:ver_curvature} gives the time constant of an exponential fit of $D(t)$. With $N = 15$, the value that follows from the rule of \citet{albadawi2013}, the relaxation is $30\%$ too slow at $20$ cells per radius and $41\%$ too slow at $40$. The error does not fall when the mesh is refined, so it does not come from the resolution of the flow. With $N = 40$ the fitted time constant is within $2\%$ of the theory at both resolutions. All other runs of this work therefore use $N = 40$.
 
 \begin{table}[!ht]
 \centering
@@ -83,3 +83,22 @@ The conductivity ratio is $K_d/K_c = 10^4$ in this work. At $30$ cells per radiu
 
 \noindent
 A weaker field that stays on gives a steady shape. For a conducting drop the spheroidal approximation of \citet{taylor1964} gives $D = 0.0694$ at $\CaE = 0.1$. The computed deformation for $\Oh = 0.5$ and $\lambda = 1$, taken at $t = 12\,\tic$ when the shape is steady, is $0.0694$, $0.0656$ and $0.0689$ at $20$, $30$ and $40$ cells per radius. The values at $20$ and $40$ cells per radius are within $1\%$ of the model, and the value at $30$ cells is about $5\%$ below it. These differences are not ordered with the cell size. At this deformation the drop is only $0.14\,a$ longer than its equatorial radius, which is about six cells at $40$ cells per radius, so the result depends on where the interface sits within a cell. The spread of $0.004$ between the three meshes is taken as the uncertainty of the deformation of a weakly deformed drop.
+
+\noindent
+The response in time was also computed with a second code, Basilisk (\url{http://basilisk.fr}), for the two pulses of Figure~\ref{fig:pulseResponse}. Basilisk is an independent code. It refines a quadtree mesh adaptively, advects the volume fraction geometrically and takes the curvature from height functions \citep{popinet2009}, and its electric part follows the charge-conservative scheme of \citet{lopezHerrera2011}. The two Basilisk runs have the same dimensionless groups, the same electrical properties and the same distance to the electrodes as the present runs, and their cells at the interface have a size of $a/51$. Basilisk stored the interface every $0.5\,\tic$, and $L$ and $B$ were measured on these interfaces as in Section~\ref{sec:method_deformation}. Figure~\ref{fig:codeComparison} compares the two codes.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/codeComparison.pdf}
+\caption{Deformation against time for the two pulses of Figure~\ref{fig:pulseResponse}, with $\CaE = 0.4$ and $\lambda = 0.1$, computed with interDielectricFoam at $40$ cells per radius and with Basilisk at $51$ cells per radius. (a) $\Oh = 0.1$ and $\tp = 1.25\,\tic$. (b) $\Oh = 1$ and $\tp = 3\,\tic$. The Basilisk values are measured on the interfaces stored every $0.5\,\tic$. The field is on in the shaded interval.}
+\label{fig:codeComparison}
+\end{figure}
+
+\noindent
+For the viscous pulse the two codes agree over the whole run. The deformation differs by less than $0.005$ at every stored time, and it is $0.340$ at the end of the pulse in both codes. For the inertial pulse the two codes agree within $0.005$ up to $t = 1.0\,\tic$. Basilisk gives the larger deformation afterwards. The difference is $0.011$ at $1.5\,\tic$ and $0.019$ at $2.0\,\tic$, on either side of the peak, and it grows to $0.037$ at $3.0\,\tic$, where the deformation falls steeply. The drop of the present solver stops elongating earlier and retracts earlier. Its half-length at $2.0\,\tic$ is $1.72\,a$, against $1.76\,a$ in Basilisk.
+
+\noindent
+Basilisk also records the half-length and the largest radius of the drop every $0.05\,\tic$. In the viscous case the largest radius lies on the plane $x = 0$ in every stored interface, and this record gives a peak deformation of $0.347$ at $3.15\,\tic$, as the present solver does. In the inertial case the stored interfaces at $2.0\,\tic$ and $2.5\,\tic$ are thinner at the middle of the drop than near its ends. The largest radius then exceeds $B$, so the record gives a lower bound of the deformation. Its peak is $0.460$ at $1.85\,\tic$, against $0.445$ at $1.80\,\tic$ for the present solver.
+
+\noindent
+Near the peak of the inertial pulse the two codes therefore differ by about $0.02$, which is $4\%$ of the peak deformation. This is larger than the change of $0.005$ between $30$ and $40$ cells per radius in Table~\ref{tab:ver_pulse}. The peak deformation in that table rises as the mesh is refined, so part of the difference may come from the mesh of the present run. The value of $0.02$ is taken as the uncertainty of the peak deformation of a strongly deformed drop with a small Ohnesorge number. For the viscous drop the two codes give the same peak.
