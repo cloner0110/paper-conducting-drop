@@ -41,4 +41,6 @@ contour of the volume fraction in the meridian plane is swept about the axis and
 the free charge density `rhoE`. Six views of `pulseA` (0.05, 0.6, 1.25, 1.8, 2.5, 3.2 t_ic) and of
 `pulseB` (0.05, 1, 2, 3, 4.25, 5.5 t_ic) are in `runs/<run>/snapshots` on smartsimet and in
 `manuscript/figures/snapshots` on the laptop, with the same colour range (1300 in case units)
-and the same scale. They are panels (c) and (d) of the figure of the response to one pulse.
+and the same scale. Their outlines give panels (c) and (d) of the figure of the response to one
+pulse. Since 2026-12-08 `plotPulseResponse.py` shades these outlines in one colour, and the
+charge is no longer shown in the figure.

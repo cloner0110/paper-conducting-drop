@@ -79,6 +79,7 @@ cd manuscript/figures/scripts && for f in plotCurvature plotCodeComparison plotP
 cd manuscript && latexmk -pdf article.tex
 ```
 
-The views of the drop in the figure of the response to one pulse are images in
-`manuscript/figures/snapshots/`. They are rendered with ParaView by
-`studies/tools/renderDrop.py` from the fields of the two runs, which are not stored here.
+The views of the drop in the figure of the response to one pulse are drawn by
+`plotPulseResponse.py` from the outlines of the images in `manuscript/figures/snapshots/`.
+These images are rendered with ParaView by `studies/tools/renderDrop.py` from the fields of
+the two runs, which are not stored here.
