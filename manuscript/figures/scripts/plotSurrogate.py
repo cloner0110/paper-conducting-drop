@@ -78,7 +78,9 @@ def fig_test(runs, X, D, use, test, inside, target):
     ax.set_xlabel(r"$D_{\max}$ of the run")
     ax.set_ylabel(r"$D_{\max}$ of the model")
     ax.set_title("(a)", loc="left", pad=8)
-    ax.legend(frameon=False, loc="upper left", handletextpad=0.3, borderaxespad=0.3)
+    # legend above the panel, so that it does not cover any run
+    fig.legend(handles=ax.get_legend_handles_labels()[0], frameon=False, loc="lower center",
+               bbox_to_anchor=(0.30, 0.95), ncol=2, handletextpad=0.3, columnspacing=1.6)
     style(ax)
 
     ax = axes[1]

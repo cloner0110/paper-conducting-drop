@@ -1,0 +1,31 @@
+83 runs with a known peak; 3 left out with D_max below 0.01: m014 (Oh 1.30, D_max 0.0029), m018 (Oh 0.54, D_max 0.0035), m031 (Oh 1.68, D_max 0.0046)
+frequency of the second mode: w t_ic = 2.191, half period 1.43 t_ic, quarter period 0.72 t_ic
+short pulse on the undamped oscillator: D_max = 1.232 Ca_E t_p/t_ic
+drop 10% denser than the surrounding liquid: frequency lower by 2.9%
+drop 20% denser than the surrounding liquid: frequency lower by 5.5%
+Oh < 0.2: 35 runs, Oh from 0.051 to 0.196
+  D_max < 0.1 (10 runs): run over oscillator 0.56 to 0.73, mean 0.66; t_p from 0.12 to 1.03
+    of these, Oh < 0.1 (5 runs, Oh 0.061 to 0.097): run over oscillator 0.65 to 0.73, mean 0.70
+    of these, Oh >= 0.1 (5 runs, Oh 0.111 to 0.196): run over oscillator 0.56 to 0.65, mean 0.61
+  D_max >= 0.1 (25 runs): run over oscillator 0.70 to 1.46, mean 0.96
+    16 below the oscillator (0.70 to 0.97, mean 0.83; t_p 0.22 to 9.52)
+    9 above the oscillator (1.05 to 1.46, mean 1.18; t_p 1.29 to 9.69, Ca_E 0.13 to 0.36)
+  peak before the end of the pulse: 11 runs at all Oh
+  peak before the end of the pulse (8 runs): Ca_E from 0.11 to 0.18, t_p from 2.41 to 9.69,
+    time of the peak from 1.75 to 2.70 t_ic, D_max over 9/16 Ca_E 1.64 to 2.34, mean 2.03
+      Ca_E 0.110 Oh 0.062: peak 0.115 at 1.75 t_ic
+      Ca_E 0.120 Oh 0.187: peak 0.111 at 2.05 t_ic
+      Ca_E 0.132 Oh 0.051: peak 0.156 at 1.90 t_ic
+      Ca_E 0.146 Oh 0.111: peak 0.159 at 2.30 t_ic
+      Ca_E 0.148 Oh 0.141: peak 0.156 at 2.35 t_ic
+      Ca_E 0.154 Oh 0.052: peak 0.194 at 2.15 t_ic
+      Ca_E 0.175 Oh 0.075: peak 0.231 at 2.50 t_ic
+      Ca_E 0.183 Oh 0.132: peak 0.230 at 2.70 t_ic
+  peak after the pulse and t_p < 0.5 (12 runs): delay of the peak after the end of the pulse 0.42 to 0.68, mean 0.54 t_ic
+Oh > 1.5: 16 runs, Oh from 1.59 to 2.99, t_p/tau from 0.08 to 4.02
+  D_max < 0.1 (10 runs): run over relaxation model 0.84 to 1.18, mean 1.01
+  D_max >= 0.1 (6 runs): run over relaxation model 1.24 to 1.84, mean 1.40
+  t_p/tau < 0.3 (4 runs): D_max over the deformation at the end of the pulse 1.17 to 1.94, mean 1.38
+  t_p/tau >= 0.3 (12 runs): D_max over the deformation at the end of the pulse 1.00 to 1.04, mean 1.01
+Oh from 0.2 to 1.5: 29 runs, run over oscillator 0.19 to 1.28, mean 0.58; run over relaxation model 0.64 to 2.57, mean 1.25
+written limitModels.pdf

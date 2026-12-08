@@ -17,7 +17,7 @@ import os
 import numpy as np
 
 from figstyle import (BLACK, BLUE, DASH_DOT, DASH_DOTTED, DASH_LONG, GRAY, MAGENTA, RED, ROOT,
-                      panel_label, plt, save, style)
+                      plt, save, style)
 
 OF = os.path.join(ROOT, "studies")
 TAU = 0.21875
@@ -45,10 +45,11 @@ def main():
         ax.plot(t / TAU, D / D[0], color=col, lw=2.0, dashes=dash, label=lab)
     ax.set_xlim(0, 1.9)
     ax.set_ylim(0, 1.05)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.set_xlabel(r"Time $t/\tau$")
     ax.set_ylabel(r"Deformation $D/D_0$")
-    panel_label(ax, "(a)", x=0.97, ha="right")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=15,
+    ax.set_title("(a)  released from a prolate shape", loc="left", pad=8)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.15), ncol=2, fontsize=15,
               handlelength=2.2, columnspacing=1.0, borderaxespad=0.2)
     style(ax)
     ax = axes[1]
@@ -65,8 +66,8 @@ def main():
     ax.set_ylim(-1.5, 3.0)
     ax.set_xlabel(r"Time $t/\tau$")
     ax.set_ylabel(r"Deformation $D \times 10^{3}$")
-    panel_label(ax, "(b)", x=0.97, ha="right")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=15,
+    ax.set_title("(b)  starting as a sphere", loc="left", pad=8)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.15), ncol=2, fontsize=15,
               handlelength=2.2, columnspacing=1.0, borderaxespad=0.2)
     style(ax)
     fig.tight_layout(w_pad=3.0)

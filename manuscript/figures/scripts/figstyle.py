@@ -21,7 +21,8 @@ DASH_LONG, DASH_DOT, DASH_DOTTED = (6, 3), (6, 2.5, 1.5, 2.5), (1.5, 2.0)
 
 plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm",
                      "axes.labelsize": 20, "xtick.labelsize": 17, "ytick.labelsize": 17,
-                     "legend.fontsize": 17, "axes.titlesize": 19, "font.size": 17})
+                     "legend.fontsize": 17, "axes.titlesize": 19, "font.size": 17,
+                     "xtick.major.pad": 7})
 
 
 def style(ax, minor_x=True, minor_y=True, grid=True):

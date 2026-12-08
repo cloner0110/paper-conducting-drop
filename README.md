@@ -58,6 +58,8 @@ Each study has an `Allrun` script and a `README.md` with its results. The job li
 - `collect.py` writes `results.csv`, one line per run, from the run folders.
 - `surrogate.py` fits the Gaussian-process regression, tests it and chooses new pulses.
 - `paperNumbers.py` prints the numbers quoted in Section 5 of the paper into `paperNumbers.txt`.
+- `limitModels.txt` and `dropSize.txt` hold the numbers quoted in Section 6. They are printed by
+  the figure scripts `plotLimits.py` and `plotDropSize.py`.
 
 The regression and the figures need Python 3 with the packages of `requirements.txt`:
 
@@ -72,7 +74,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ## Figures and paper
 
 ```bash
-cd manuscript/figures/scripts && for f in plotCurvature plotCodeComparison plotPulseResponse plotSurrogate plotImpulse; do ../../../.venv/bin/python $f.py; done
+cd manuscript/figures/scripts && for f in plotCurvature plotCodeComparison plotPulseResponse plotSurrogate plotImpulse plotLimits plotDropSize; do ../../../.venv/bin/python $f.py; done
 ```
 
 ```bash

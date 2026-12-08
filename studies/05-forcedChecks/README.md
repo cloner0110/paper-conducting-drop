@@ -15,10 +15,10 @@ machine free and runs one job at a time while other users fill the machine.
 Data on smartsimet:
 `/media/raidStorage/cloner0110/pulseDeformationPaper/01-verification/05-forcedChecks`.
 
-Internal cross-check only (not for the paper unless the author wants it): the archived Basilisk
-runs gave D(t_p) = 0.38 and D_max about 0.46 at t about 1.8 t_ic for `pulseA`, D(t_p) = 0.34 and a
-peak of about 0.35 for `pulseB`, and a steady D of 0.0688 with a time constant of 1.28 times the
-creeping-flow value for `step`.
+Cross-check with a second code: earlier Basilisk runs of the same cases gave D(t_p) = 0.38 and
+D_max about 0.46 at t about 1.8 t_ic for `pulseA`, D(t_p) = 0.34 and a peak of about 0.35 for
+`pulseB`, and a steady D of 0.0688 with a time constant of 1.28 times the creeping-flow value
+for `step`. The comparison used in the paper is in `../08-basiliskCheck`.
 
 ## Results (2026-11-20)
 

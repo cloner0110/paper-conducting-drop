@@ -1,0 +1,22 @@
+liquids: rho 1000 kg/m^3, mu_c 10 mPa s, mu_d 1 mPa s (lambda 0.1), gamma 25 mN/m, eps_c 2.2 eps_0
+  radius 0.1 mm: t_ic 0.20 ms, Oh 0.200, field at the static threshold 1618 kV/m
+  radius 0.3 mm: t_ic 1.04 ms, Oh 0.115, field at the static threshold 934 kV/m
+  radius 1.0 mm: t_ic 6.32 ms, Oh 0.063, field at the static threshold 512 kV/m
+panel (a): field 1000 kV/m; radius from 64 to 642 um; Ca_E 0.05 to 0.50; Oh 0.250 to 0.079; t_ic 0.10 to 3.25 ms; static threshold at a radius of 262 um
+  t_p 0.3 ms: drawn for radii 64 to 606 um; largest D_max 0.060 at 201 um (Ca_E 0.16, Oh 0.14, t_p/t_ic 0.53); D_max at the largest radius 0.042; never above 0.4
+  t_p 1 ms: drawn for radii 64 to 642 um; largest D_max 0.171 at 301 um (Ca_E 0.23, Oh 0.12, t_p/t_ic 0.96); D_max at the largest radius 0.134; never above 0.4
+      above 0.1 for radii 148 to 642 um
+  t_p 3 ms: drawn for radii 132 to 642 um; largest D_max 0.467 at 450 um (Ca_E 0.35, Oh 0.09, t_p/t_ic 1.57); D_max at the largest radius 0.432; above 0.4 for radii 331 to 642 um
+      above 0.1 for radii 144 to 642 um
+      above 0.2 for radii 217 to 642 um
+  t_p 10 t_ic: drawn for radii 64 to 642 um; largest D_max 2.271 at 642 um (Ca_E 0.50, Oh 0.08, t_p/t_ic 10.00); D_max at the largest radius 2.271; above 0.4 for radii 301 to 642 um
+      above 0.1 for radii 144 to 642 um
+      above 0.2 for radii 217 to 642 um
+panel (b): field 750 kV/m: radius 114 to 1141 um (Oh 0.187 to 0.059); a longest safe pulse exists from 375 um (Ca_E 0.164); shortest 2.63 ms at 561 um (Ca_E 0.25, t_p/t_ic 0.99); at the largest radius 3.36 ms; E^2 t_p there 1.89e+09 V^2 s/m^2
+      radius at the static threshold 465 um; t_ic of the drop with Ca_E = 0.25: 2.72 ms
+panel (b): field 1000 kV/m: radius 64 to 642 um (Oh 0.250 to 0.079); a longest safe pulse exists from 217 um (Ca_E 0.169); shortest 1.19 ms at 319 um (Ca_E 0.25, t_p/t_ic 1.05); at the largest radius 1.49 ms; E^2 t_p there 1.49e+09 V^2 s/m^2
+      radius at the static threshold 262 um; t_ic of the drop with Ca_E = 0.25: 1.15 ms
+panel (b): field 1500 kV/m: radius 29 to 285 um (Oh 0.375 to 0.118); a longest safe pulse exists from 101 um (Ca_E 0.177); shortest 0.40 ms at 153 um (Ca_E 0.27, t_p/t_ic 1.06); at the largest radius 0.48 ms; E^2 t_p there 1.07e+09 V^2 s/m^2
+      radius at the static threshold 116 um; t_ic of the drop with Ca_E = 0.25: 0.34 ms
+shortest safe pulse at 750 kV/m over that at 1500 kV/m: 6.6 (field ratio 2.0, its cube 8.0)
+written dropSize.pdf

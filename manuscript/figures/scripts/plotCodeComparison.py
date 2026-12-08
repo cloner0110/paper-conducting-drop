@@ -43,7 +43,8 @@ def main():
         ax.axvspan(0.0, tp, color=GREY, lw=0, zorder=0)
         h1, = ax.plot(t, D, color=BLUE, lw=2.2, label="interDielectricFoam")
         h2, = ax.plot(tb, Db, ls="none", marker="s", ms=8, mfc="white", mec=RED, mew=1.8, zorder=3,
-                      label="Basilisk")
+                      label="Basilisk", clip_on=False)
+        ax.text(0.5 * tp, 0.455, "field on", ha="center", va="center", fontsize=16)
         ax.set_xlim(0, t[-1])
         ax.set_ylim(0, 0.5)
         ax.set_xlabel(r"Time $t/t_{ic}$")

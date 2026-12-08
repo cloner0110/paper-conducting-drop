@@ -21,7 +21,6 @@
 \usepackage{geometry}
 \usepackage[section]{placeins}
 \usepackage{enumitem}
-\usepackage{color,soul}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,positioning}
 
@@ -35,8 +34,6 @@ textheight=24cm,
 % Half a line between paragraphs, so that a new paragraph is visible even
 % though every body paragraph starts flush left with \noindent.
 \setlength{\parskip}{0.5\baselineskip}
-% \usepackage{lineno}
-% \linenumbers
 
 \graphicspath{{figures/}}
 
@@ -53,18 +50,13 @@ textheight=24cm,
 \DeclareUnicodeCharacter{FB01}{fi}
 \DeclareUnicodeCharacter{FB02}{fl}
 
-\sethlcolor{yellow}
-
 % Notation
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\CaE}{\mathit{Ca}_E}
 \newcommand{\Oh}{\mathit{Oh}}
 \newcommand{\tic}{t_{ic}}
 \newcommand{\tp}{t_p}
 \newcommand{\bu}{\bm{u}}
 \newcommand{\bE}{\bm{E}}
-\newcommand{\pb}{p_b}
-\newcommand{\kc}{\kappa_C}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{document}
@@ -74,14 +66,14 @@ textheight=24cm,
 \author*[1]{\fnm{Amirhossein} \sur{Taran}}\email{amirhossein.taran@ucd.ie}
 \author[2]{\fnm{Esmail} \sur{Dabirian}}
 
-\affil[1]{\orgdiv{School of Mechanical and Materials Engineering}, \orgname{University College Dublin}, \orgaddress{\country{Ireland}}}
+\affil[1]{\orgdiv{School of Mechanical and Materials Engineering}, \orgname{University College Dublin}, \orgaddress{\city{Dublin}, \country{Ireland}}}
 \affil[2]{\orgdiv{Department of Mechanical Engineering}, \orgname{Sari Branch, Islamic Azad University}, \orgaddress{\city{Sari}, \country{Iran}}}
 
 \abstract{\unboldmath
-Pulsed electric fields are used to merge water drops in oil, and a pulse that is too strong or too long breaks the drops instead. This work gives the peak deformation of a conducting drop under a single rectangular pulse as a function of the electric capillary number, the Ohnesorge number, the viscosity ratio and the pulse length, for pulses that do not break the drop. The simulations use interDielectricFoam, a leaky-dielectric volume-of-fluid solver written by the authors in OpenFOAM. With the curvature of interFoam a slightly deformed drop does not return to a sphere. A curvature taken from a level set removes this error when the level set is re-distanced with enough steps. A Gaussian-process regression fitted to $55$ simulations predicts the peak deformation of $28$ further simulations with an rms error of $0.007$. The peak usually comes after the end of the pulse. Weak pulses are safe whatever their length, and the strength below which this holds is lower for an inertial drop than for a viscous one, because the inertial drop overshoots its steady shape. Stronger pulses are safe only when short. For drops with an Ohnesorge number below $0.2$ the peak deformation is about $0.8$ times the product of the electric capillary number and the pulse length in inertio-capillary times. The safe pulses of such a drop are therefore those below a fixed value of the squared field times the pulse length.
+Pulsed electric fields are used to merge water drops in oil, and a pulse that is too strong or too long breaks the drops instead. This work gives the peak deformation of a conducting drop under a single rectangular pulse as a function of the electric capillary number, the Ohnesorge number, the viscosity ratio and the pulse length, for pulses that do not break the drop. The simulations use interDielectricFoam, a leaky-dielectric volume-of-fluid solver written by the authors in OpenFOAM. With the curvature of interFoam a slightly deformed drop does not return to a sphere. A curvature taken from a level set removes this error when the level set is re-distanced with enough steps. A Gaussian-process regression fitted to $55$ simulations predicts the peak deformation of $28$ further simulations with a root-mean-square error of $0.007$. The peak usually comes after the end of the pulse. Weak pulses are safe whatever their length, and the strength below which this holds is lower for an inertial drop than for a viscous one, because the inertial drop overshoots its steady shape. Stronger pulses are safe only when short. When the peak comes after the pulse, the peak deformation of a drop with an Ohnesorge number below $0.2$ is about $0.8$ times the product of the electric capillary number and the pulse length in inertio-capillary times. A strong pulse is therefore safe for such a drop when the squared field times the pulse length is below a fixed value. In given liquids and a given field, a pulse that is short enough deforms the drops of an intermediate size most.
 }
 
-\keywords{Electrohydrodynamics, Drop deformation, Pulsed electric field, Electrocoalescence, Leaky-dielectric model, Volume of fluid, Level set, OpenFOAM, Machine learning, Gaussian process regression}
+\keywords{Electrohydrodynamics, Drop deformation, Pulsed electric field, Electrocoalescence, Leaky-dielectric model, Volume of fluid, Level set, OpenFOAM, Machine learning, Gaussian-process regression}
 
 \maketitle
 

@@ -54,7 +54,8 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.2), gridspec_kw={"wspace": 0.30})
     ax = axes[0]
     xx = np.array([0.01, 1.0])
-    ax.loglog(xx, mean * xx, color=BLACK, lw=1.2)
+    xx = np.array([0.008, 1.0])
+    fit, = ax.loglog(xx, mean * xx, color=BLACK, lw=1.2)
     handles = []
     for lo, hi, col, marker, label in BANDS:
         k = (oh >= lo) & (oh < hi)
@@ -62,8 +63,10 @@ def main():
                        label=label)
         handles.append(h)
         axes[1].semilogx(oh[k], ratio[k], ls="none", marker=marker, ms=7, mfc="none", mec=col, mew=1.6)
-    ax.set_xlim(0.01, 5)
+    ax.set_xlim(0.008, 5)
     ax.set_ylim(0.002, 0.6)
+    ax.legend([fit], [r"$D_{\max} = %.2f\,Ca_E\,t_p/t_{ic}$" % mean], frameon=False, loc="lower right",
+              handlelength=1.4, handletextpad=0.5, borderaxespad=0.3)
     ax.set_xlabel(r"$Ca_E\,t_p/t_{ic}$")
     ax.set_ylabel(r"Peak deformation $D_{\max}$")
     ax.set_title("(a)", loc="left", pad=8)
@@ -74,6 +77,7 @@ def main():
 
     ax = axes[1]
     ax.plot([0.04, BANDS[0][1]], [mean, mean], color=BLACK, lw=1.2)
+    ax.text(1.12 * BANDS[0][1], mean, "mean %.2f" % mean, ha="left", va="center", fontsize=16)
     ax.set_xlim(0.04, 4)
     ax.set_ylim(0, 1.2)
     ax.set_xlabel(r"Ohnesorge number $\mathit{Oh}$")

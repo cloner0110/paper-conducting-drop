@@ -1,10 +1,10 @@
-# Study 00: hydrodynamic checks with no electric field (task 1.0)
+# Study 00: hydrodynamic checks with no electric field
 
 ## Purpose
 
-Study 01 showed the forced deformation developing about 2.6 times more slowly than the
-transient theory, while the electrostatics matched theory. This study removes the field and
-tests the two-phase flow alone. A drop released from a slightly prolate shape
+An earlier test with a field (not kept in this repository) showed the forced deformation
+developing about 2.6 times more slowly than the transient theory, while the electrostatics
+matched theory. This study removes the field and tests the two-phase flow alone. A drop released from a slightly prolate shape
 r = a0 (1 + 0.067 P2(cos theta)), so D0 = 0.049, should relax to a sphere as
 D(t) = D0 exp(-t/tau), with tau = (mu a/gamma)(2 lambda + 3)(19 lambda + 16)/(40 (lambda + 1))
 = 0.219 for lambda = 1, a = 0.1, mu = gamma = 1. A drop at rest should stay spherical.
@@ -67,4 +67,4 @@ Halving the time step, using isoAlpha instead of plicRDF, and excluding cells wi
 Neither the stock curvature nor the two alternatives tried here gives the capillary dynamics of a
 slightly deformed axisymmetric drop at 20 to 40 cells per radius. Pulse-limited breakup depends
 directly on these dynamics, so the curvature has to be fixed before the map is computed.
-The options are listed in `../../manuscript/plan.md` (task 1.0).
+The curvature from a level set of study 04 (`../04-levelSetCurvature`) is the fix that was adopted.

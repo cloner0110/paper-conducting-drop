@@ -14,7 +14,8 @@ studies/05-forcedChecks:
             where the alpha channel marks the drop. The surface of revolution of this outline
             is shaded here as a drop of water lit from the upper left. All views have the same
             scale. The views taken while the field is on have the same grey background as the
-            shaded interval of (a) and (b).
+            shaded interval of (a) and (b), and the two groups are labelled "field on" and
+            "field off".
 Both runs: Ca_E = 0.4, lambda = 0.1, 40 cells per radius. The field points to the right.
 """
 import csv
@@ -107,7 +108,7 @@ def main():
         ax.axvspan(0.0, tp, color=GREY, lw=0, zorder=0)
         ax.plot(t, D, color=BLUE, lw=2.2)
         ax.plot(times, np.interp(times, t, D), ls="none", marker="o", ms=7, mfc="white",
-                mec=BLACK, mew=1.4, zorder=3)
+                mec=BLACK, mew=1.4, zorder=3, clip_on=False)
         ax.set_xlim(0, t[-1])
         ax.set_ylim(0, 0.5)
         ax.set_xlabel(r"Time $t/t_{ic}$")
@@ -130,7 +131,9 @@ def main():
                 spine.set_visible(False)
             ax.set_xlabel(r"$%g\,t_{ic}$" % tk, fontsize=16, labelpad=5)
             if k == 0:
-                ax.set_title(title_views + r",   field $E \longrightarrow$", loc="left", pad=8)
+                ax.set_title(title_views + r",   field on,  $E \longrightarrow$", loc="left", pad=8)
+            elif tk > tp and times[k - 1] <= tp:
+                ax.set_title("field off", loc="left", pad=8)
     save(fig, "pulseResponse.pdf")
     return fig
 
