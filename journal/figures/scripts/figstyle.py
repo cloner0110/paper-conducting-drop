@@ -14,7 +14,7 @@ import numpy as np  # noqa: E402
 from matplotlib.ticker import AutoMinorLocator  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-OUT = os.path.join(ROOT, "manuscript", "figures")
+OUT = os.path.join(ROOT, "journal", "figures")
 
 BLUE, RED, MAGENTA, BLACK, GRAY = "#1F4FA8", "#E41A1C", "#D63A8A", "#000000", "0.55"
 DASH_LONG, DASH_DOT, DASH_DOTTED = (6, 3), (6, 2.5, 1.5, 2.5), (1.5, 2.0)

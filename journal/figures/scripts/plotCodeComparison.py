@@ -2,9 +2,9 @@
 """Figure of the comparison with Basilisk: deformation against time for the two pulses.
 
 Usage (from the repository root):
-  .venv/bin/python manuscript/figures/scripts/plotCodeComparison.py
+  .venv/bin/python journal/figures/scripts/plotCodeComparison.py
 
-Writes manuscript/figures/codeComparison.pdf and prints the numbers quoted in the paper.
+Writes journal/figures/codeComparison.pdf and prints the numbers quoted in the paper.
   line     interDielectricFoam, runs pulseA and pulseB of studies/05-forcedChecks (D.csv,
            every 0.05 t_ic, 40 cells per radius)
   squares  Basilisk, studies/08-basiliskCheck (D.csv, measured on the interfaces that the run

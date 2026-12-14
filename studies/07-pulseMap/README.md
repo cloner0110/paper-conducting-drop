@@ -11,8 +11,8 @@ and 40 cells per radius.
 | `surrogate.py` | Gaussian-process regression of the peak deformation: fit to the runs with a known peak, leave-one-out test, error on the test runs, choice of the next runs (`--next 15 --batch batch02`) and of new test runs (`--testNext 15 --batch test01`). Writes `leaveOneOut.csv`, `testPredictions.csv` and `model.json`. Run on the laptop. |
 | `collect.py` | One line per finished run (inputs, D at the end of the pulse, peak D, how the run ended, and the flag `shed`) into `results.csv`. |
 | `paperNumbers.py` | Prints the numbers quoted in Sections 5.2 and 5.3 of the manuscript into `paperNumbers.txt`. |
-| `limitModels.txt` | Numbers of Section 6.2 (runs against two linear models), printed by `manuscript/figures/scripts/plotLimits.py`. |
-| `dropSize.txt` | Numbers of Section 6.3 (drops of different sizes in the same liquids and field), printed by `manuscript/figures/scripts/plotDropSize.py`. |
+| `limitModels.txt` | Numbers of Section 6.2 (runs against two linear models), printed by `journal/figures/scripts/plotLimits.py`. |
+| `dropSize.txt` | Numbers of Section 6.3 (drops of different sizes in the same liquids and field), printed by `journal/figures/scripts/plotDropSize.py`. |
 
 Ranges: Ca_E 0.05 to 0.5, Oh 0.05 to 3, lambda 0.01 to 1, t_p/t_ic 0.1 to 10.
 
@@ -50,7 +50,7 @@ Error on the 13 test runs of `test00` with a known peak, target log D_max:
 `test00` was used to choose between the two ways of treating these runs, so a second test set
 (`test01`) is needed for the final error.
 
-Figures of the model: `manuscript/figures/scripts/plotSurrogate.py`.
+Run `journal/scripts/figures.py` for the figures in the paper.
 
 ## Last round (2026-11-24)
 

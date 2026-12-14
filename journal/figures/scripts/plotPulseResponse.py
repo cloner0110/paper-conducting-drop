@@ -2,15 +2,15 @@
 """Figure of the response to one pulse: deformation against time and views of the drop.
 
 Usage (from the repository root):
-  .venv/bin/python manuscript/figures/scripts/plotPulseResponse.py
+  .venv/bin/python journal/figures/scripts/plotPulseResponse.py
 
-Writes manuscript/figures/pulseResponse.pdf from the runs pulseA and pulseB of
+Writes journal/figures/pulseResponse.pdf from the runs pulseA and pulseB of
 studies/05-forcedChecks:
   (a), (b)  deformation against time (D.csv), with the time the field is on shaded and a circle
             at the time of each view
   (c), (d)  views of the drop at six times, seen from the side. The outline of each view is the
             meridian outline of the drop. It is read from the images that ParaView rendered on
-            smartsimet (studies/tools/renderDrop.py, stored in manuscript/figures/snapshots),
+            smartsimet (studies/tools/renderDrop.py, stored in journal/figures/snapshots),
             where the alpha channel marks the drop. The surface of revolution of this outline
             is shaded here as a drop of water lit from the upper left. All views have the same
             scale. The views taken while the field is on have the same grey background as the

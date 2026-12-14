@@ -2,7 +2,7 @@
 """Figures of the regression model of the peak deformation.
 
 Usage (from the repository root, after studies/07-pulseMap/surrogate.py):
-  .venv/bin/python manuscript/figures/scripts/plotSurrogate.py
+  .venv/bin/python journal/figures/scripts/plotSurrogate.py
 
 Reads studies/07-pulseMap/results.csv, leaveOneOut.csv, testPredictions.csv and model.json, fits
 the same Gaussian process as surrogate.py and writes three figures:

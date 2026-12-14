@@ -29,9 +29,9 @@ A drop of radius $a$ is suspended in a second, immiscible liquid between two pla
   \node[rotate=90] at (3.3,-1.1) {electrode};
   \node[rotate=90] at (-3.3,1.05) {$\phi = V$};
   \node[rotate=90] at (3.3,1.05) {$\phi = 0$};
-  \node at (1.3,2.32) {$\partial \phi / \partial r = 0$};
-  \node at (1.75,1.62) {computed,};
-  \node at (1.75,1.27) {$20a \times 10a$};
+  \node at (1.65,2.42) {$\partial \phi / \partial r = 0$};
+  \node at (1.91,1.67) {domain};
+  \node at (1.91,1.30) {$20a \times 10a$};
   \node at (0,-2.6) {(a)};
 \end{scope}
 % (b) pulse
@@ -76,43 +76,41 @@ where $\varepsilon$ is the permittivity, $\bE$ is the electric field and $\phi$ 
 \frac{\partial q}{\partial t} + \nabla \cdot \left( q \bu \right) = \nabla \cdot \left( K \nabla \phi \right),
 \label{eq:charge}
 \end{equation}
-where $K$ is the electrical conductivity. Charge is carried by ohmic conduction and by the flow. The properties $\rho$, $\mu$, $\varepsilon$ and $K$ take the values of the drop, with subscript $d$, inside it, and those of the surrounding liquid, with subscript $c$, outside it.
+where $K$ is the electrical conductivity. Charge is carried by ohmic conduction and by the flow. The subscripts $d$ and $c$ denote the properties of the drop and the surrounding liquid, respectively.
 
 \noindent
-The case of interest is a water drop in oil, for which the drop is far more conducting than the surrounding liquid. Charge then reaches the interface in a time that is short compared with the time over which the drop deforms, so the drop behaves as a conductor. The field inside it vanishes and the electric stress acts normal to the interface. In this limit the conductivity ratio $K_d/K_c$ and the permittivity ratio $\varepsilon_d/\varepsilon_c$ no longer affect the motion. Section~\ref{sec:verification} confirms this for the conductivity ratio used here.
+We approximate a conducting drop by fixing $K_d/K_c=10^4$, $\varepsilon_d/\varepsilon_c=2$ and $K_c\tic/\varepsilon_c=3.1623$, where $\tic=\sqrt{\rho_c a^3/\gamma}$ is the inertio-capillary time. For an initially spherical drop, the characteristic time for charge to accumulate at the interface is the Maxwell--Wagner time \citep{lanauze2013},
+\begin{equation}
+t_{\mathrm{MW}}=\frac{\varepsilon_d+2\varepsilon_c}{K_d+2K_c},
+\qquad \frac{t_{\mathrm{MW}}}{\tic}\simeq 1.26\times10^{-4}.
+\label{eq:mw}
+\end{equation}
+Even the shortest pulse lasts approximately $790\,t_{\mathrm{MW}}$. Thus, for most of the pulse, the electric field inside the drop is weak and the electric traction acts mainly normal to the interface. Section~\ref{sec:ver_forced} tests the sensitivity of the peak to conductivity for a strongly deformed drop.
 
-\subsection{Dimensionless groups and outcome}
+\subsection{Dimensionless groups and drop deformation}
 \label{sec:problem_groups}
 
 \noindent
-Lengths are scaled by $a$, and time by the inertio-capillary time $\tic = \sqrt{\rho_c a^3/\gamma}$. With the two densities taken as equal, four dimensionless groups remain,
+We scale length by $a$ and time by $\tic$. With equal densities and the electrical parameters fixed, we vary four dimensionless groups,
 \begin{equation}
 \CaE = \frac{\varepsilon_c E^2 a}{\gamma}, \qquad
 \Oh = \frac{\mu_c}{\sqrt{\rho_c \gamma a}}, \qquad
 \lambda = \frac{\mu_d}{\mu_c}, \qquad
-\frac{\tp}{\tic}.
+T=\frac{\tp}{\tic}.
 \label{eq:groups}
 \end{equation}
-The electric capillary number $\CaE$ compares the electric stress with the capillary pressure. The Ohnesorge number $\Oh$ compares the viscous and inertio-capillary time scales and is defined with the viscosity of the surrounding liquid, and $\lambda$ is the viscosity ratio. In what follows a case with a small Ohnesorge number is called inertial and a case with a large one viscous, whatever the viscosity of the drop.
+The electric capillary number $\CaE$ is the ratio of the electric stress to the capillary pressure. The Ohnesorge number $\Oh$ compares viscous forces in the surrounding liquid with inertial and capillary forces. The viscosity ratio and dimensionless pulse duration are denoted by $\lambda$ and $T$, respectively.
 
 \noindent
-The shape of the drop is described by the deformation
+The deformation $D$ and its maximum value $D_{\max}$ are defined in terms of the axial half-length $L$ and the equatorial radius $B$ shown in Figure~\ref{fig:schematic},
 \begin{equation}
-D = \frac{L - B}{L + B},
+D(t)=\frac{L(t)-B(t)}{L(t)+B(t)},\qquad D_{\max}=\max_{t\geq 0}D(t).
 \label{eq:deformation}
 \end{equation}
-with $L$ and $B$ as defined in Figure~\ref{fig:schematic}. Under a steady field a conducting drop has a steady shape only below a critical electric capillary number, which is referred to here as the static threshold. \citet{dubashMestel2007jfm} computed a value of $0.204$ for it, and \citet{wangMaSiegel2019} reported about $0.21$. Above it, the drop elongates until it breaks. A pulse stronger than the static threshold therefore breaks the drop only if it lasts long enough, and a shorter pulse leaves a drop that deforms and then returns to a sphere.
+If the drop narrows at its centre, the equatorial radius can be smaller than the largest transverse radius. This difference affects the comparison of the two numerical solutions in Section~\ref{sec:crosscode}. We estimate $D_{\max}$ from the largest recorded value during the pulse and subsequent motion. Section~\ref{sec:pd_surrogate} describes when we stop recording and which cases we retain.
 
 \noindent
-The present work considers the pulses that do not break the drop. The outcome of a pulse is the peak deformation
-\begin{equation}
-D_{\max} = \max_{t \ge 0} D(t),
-\label{eq:dmax}
-\end{equation}
-which is sought as a function of the four groups of Equation~\eqref{eq:groups}. The maximum is taken over the whole run, because the drop can keep elongating after the field has been removed. A pulse is called safe when $D_{\max}$ stays below a chosen limit $D_s$, and the set of safe pulses follows from the function $D_{\max}(\CaE, \Oh, \lambda, \tp/\tic)$ once it is known. Table~\ref{tab:ranges} lists the ranges covered.
-
-\noindent
-The ranges are chosen for water drops in oil. The range of $\CaE$ extends from weak pulses to pulses well above the static threshold. \citet{vivacqua2016} modelled the deformation of a drop in a periodic field as a forced and damped oscillator. Its damping ratio is proportional to the Ohnesorge number, which they define as here with the viscosity of the oil and the radius of the drop. They reported that the drop can resonate only when this number is below one, and the range of $\Oh$ covers both sides of this value. Water is less viscous than the oils used in studies of electrocoalescence, such as the sunflower oil of \citet{mousavi2014}, so $\lambda$ is taken between $0.01$ and one. The pulse length runs from a tenth of the inertio-capillary time to ten times this time. The peak deformations covered are those up to about $0.4$, as explained in Section~\ref{sec:pd_surrogate}.
+The field strengths in Table~\ref{tab:ranges} lie on either side of the static threshold for loss of equilibrium, taken as $\CaE=0.204$ \citep{dubashMestel2007jfm}. The range of viscosities covers both weakly and strongly damped motion. In all cases the viscosity of the drop is less than or equal to that of the surrounding liquid. We compare the pulse durations required to reach three prescribed deformations, $D_s=0.1$, $0.2$ and $0.3$. None of these values defines the onset of breakup.
 
 \begin{table}[!ht]
 \centering

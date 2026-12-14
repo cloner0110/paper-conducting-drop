@@ -1,0 +1,96 @@
+Archived maxima checked: 100
+Post-pulse, delay > 0.05, gain > 0.004, both: 72 63 50 49
+Short pulses 22 1.5620693996387693
+Short pulses 16 1.1851806582691795
+Impulse n, min, mean, max, sample sd 27 0.6055535007850532 0.8340224256450122 1.0319281505027857 0.0999922326516391
+Impulse n, min, mean, max, sample sd 17 0.6963599682303504 0.8759235475366188 1.0319281505027857 0.08558501681079937
+Impulse n, min, mean, max, sample sd 10 0.6055535007850532 0.7627905184292809 0.8814853430483489 0.08311710306214254
+Impulse n, min, mean, max, sample sd 12 0.6813777976457881 0.8279135103139206 0.9862032874914463 0.0832447284039701
+Impulse n, min, mean, max, sample sd 25 0.6813777976457881 0.848667680935997 1.0319281505027857 0.087428190053701
+x*, T*, prefactor 0.9674026381746925 0.8831137451971458 1.086397865720837
+Linear models, n 31 RMSE in D, median absolute fractional error: inviscid, Stokes, matched
+  0.135157 1.5099
+  0.041169 0.1842
+  0.007936 0.1385
+Linear models, n 49 RMSE in D, median absolute fractional error: inviscid, Stokes, matched
+  0.121924 0.2576
+  0.116398 0.3895
+  0.077763 0.1832
+Linear models, n 10 RMSE in D, median absolute fractional error: inviscid, Stokes, matched
+  0.027373 0.5308
+  0.070122 1.2492
+  0.009883 0.1891
+Linear models, n 10 RMSE in D, median absolute fractional error: inviscid, Stokes, matched
+  0.191251 4.0961
+  0.005577 0.0643
+  0.005420 0.0557
+Linear models, n 80 RMSE in D, median absolute fractional error: inviscid, Stokes, matched
+  0.127215 0.5037
+  0.094632 0.3601
+  0.061059 0.1576
+Independent-case RMSE for the inviscid, relaxation and damped models
+0.11194674587397015
+0.1015799604681651
+0.059411541644754186
+Test n, errors, count within band 13 (0.003393913253556682, 0.006683105027715713, 0.059320588493862604) 13
+  level, within .02 (observed), false below, false above 0.1 1 0 0
+  level, within .02 (observed), false below, false above 0.2 1 0 0
+  level, within .02 (observed), false below, false above 0.3 0 0 0
+Test n, errors, count within band 15 (0.009509925377139546, 0.030049523806633116, 0.037602834333496295) 15
+  level, within .02 (observed), false below, false above 0.1 0 0 0
+  level, within .02 (observed), false below, false above 0.2 3 0 1
+  level, within .02 (observed), false below, false above 0.3 0 0 0
+Test n, errors, count within band 28 (0.007334659947873037, 0.030049523806633116, 0.04890067049607584) 28
+  level, within .02 (observed), false below, false above 0.1 1 0 0
+  level, within .02 (observed), false below, false above 0.2 4 0 1
+  level, within .02 (observed), false below, false above 0.3 0 0 0
+Cutoff 0.004 53 RMSE independent and pooled [0.007366254720316895, 0.00734806276349842]
+Cutoff 0.01 52 RMSE independent and pooled [0.008051704872450856, 0.006919376557869496]
+Running maximum, largest increase, RMSE 0.00039910879066604177 0.00734342029688058
+Running maximum, largest increase, RMSE 0.00039910879066604177 0.009522536752851711
+pulseA peak, switch, model and band 0.445223033817 0.3736286790438014 [0.43349167 0.39067681 0.48099868]
+pulseB peak, switch, model and band 0.346765094784 0.3402572046718794 [0.31282783 0.28664611 0.34140093]
+1.8 0.20581021478084288 0.20357597 [0.19847225 0.18168563 0.21680986]
+2.65 0.3006362078620946 0.30018562 [0.28131934 0.25782571 0.30695376]
+2.8 0.31850574149060573 0.31725919 [0.29500669 0.27036308 0.32189658]
+Ca, Oh, Ds, crossing, early, late, impulse 0.25 0.1 0.1 0.4864 0.44226 0.53531 0.1216
+Ca, Oh, Ds, crossing, early, late, impulse 0.25 0.1 0.2 1.00463 0.90799 1.11253 0.25116
+Ca, Oh, Ds, crossing, early, late, impulse 0.25 0.1 0.3 1.63906 1.45672 1.86284 0.40977
+Ca, Oh, Ds, crossing, early, late, impulse 0.25 1.0 0.1 1.49586 1.35334 1.6587 0.37396
+Ca, Oh, Ds, crossing, early, late, impulse 0.25 1.0 0.2 3.74116 3.25037 4.35204 0.93529
+Ca, Oh, Ds, crossing, early, late, impulse 0.25 1.0 0.3 7.96676 6.54556 9.96919 1.99169
+Ca, Oh, Ds, crossing, early, late, impulse 0.3 0.1 0.1 0.4093 0.37331 0.4486 0.12279
+Ca, Oh, Ds, crossing, early, late, impulse 0.3 0.1 0.2 0.81211 0.7415 0.89007 0.24363
+Ca, Oh, Ds, crossing, early, late, impulse 0.3 0.1 0.3 1.22716 1.11356 1.35805 0.36815
+Ca, Oh, Ds, crossing, early, late, impulse 0.3 1.0 0.1 1.19582 1.08861 1.31457 0.35875
+Ca, Oh, Ds, crossing, early, late, impulse 0.3 1.0 0.2 2.59712 2.33739 2.89543 0.77914
+Ca, Oh, Ds, crossing, early, late, impulse 0.3 1.0 0.3 4.43529 3.90491 5.07905 1.33059
+Ca, Oh, Ds, crossing, early, late, impulse 0.4 0.1 0.1 0.30965 0.28279 0.33919 0.12386
+Ca, Oh, Ds, crossing, early, late, impulse 0.4 0.1 0.2 0.60471 0.55403 0.65959 0.24188
+Ca, Oh, Ds, crossing, early, late, impulse 0.4 0.1 0.3 0.88246 0.80891 0.9652 0.35299
+Ca, Oh, Ds, crossing, early, late, impulse 0.4 1.0 0.1 0.88035 0.80335 0.96517 0.35214
+Ca, Oh, Ds, crossing, early, late, impulse 0.4 1.0 0.2 1.8149 1.65069 1.99626 0.72596
+Ca, Oh, Ds, crossing, early, late, impulse 0.4 1.0 0.3 2.85549 2.58113 3.16875 1.1422
+Ca, Oh, Ds, crossing, early, late, impulse 0.5 0.1 0.1 0.24222 0.21837 0.26581 0.12111
+Ca, Oh, Ds, crossing, early, late, impulse 0.5 0.1 0.2 0.47498 0.43846 0.51405 0.23749
+Ca, Oh, Ds, crossing, early, late, impulse 0.5 0.1 0.3 0.69121 0.63919 0.74884 0.34561
+Ca, Oh, Ds, crossing, early, late, impulse 0.5 1.0 0.1 0.65823 0.58769 0.73581 0.32911
+Ca, Oh, Ds, crossing, early, late, impulse 0.5 1.0 0.2 1.36368 1.22565 1.5144 0.68184
+Ca, Oh, Ds, crossing, early, late, impulse 0.5 1.0 0.3 2.15472 1.9276 2.4306 1.07736
+Size 0.0003 max, radius (um), largest drop 0.05952400884410161 200.98883627417263 0.042094147101551425
+inviscid maximum, radius (um) 0.1027508694605341 142.28919934857407
+damped maximum, radius (um) 0.07462871694590846 156.91770062946782
+  predicted inviscid radius, 98% of GP peak span (um) 142.35839286373988 [163.05668259 243.50353422]
+Size 0.001 max, radius (um), largest drop 0.17137374443097295 301.30425789340967 0.1336318754246785
+inviscid maximum, radius (um) 0.22928263582733302 317.93519200376284
+damped maximum, radius (um) 0.18314239266193108 340.0206309925296
+  predicted inviscid radius, 98% of GP peak span (um) 317.6646630124328 [265.46377685 345.94357487]
+Size 0.003 outside plotted range from (um) 331.00808544582037
+Size None outside plotted range from (um) 301.8829618410356
+Field 750000.0 min (ms), radius (um), Ca, T 2.6193922530788933 547.603323800088 0.24000484245405582 1.022048322624462
+Field 1000000.0 min (ms), radius (um), Ca, T 1.1890019136315706 320.07759042090544 0.24939438482245507 1.038172819715899
+Field 1500000.0 min (ms), radius (um), Ca, T 0.40018252771965857 150.68594666627337 0.26417193116148424 1.0817303158681655
+Ca, Oh, raw at 10 and envelope 0.1 0.1 0.09218000534247996 0.09831380055457384
+Ca, Oh, raw at 10 and envelope 0.2 0.1 0.28170406654167773 0.2946886145847603
+Ca, Oh, raw at 10 and envelope 0.1 1.0 0.06873583036347106 0.06873583036347106
+Ca, Oh, raw at 10 and envelope 0.2 1.0 0.20832711853953187 0.20832711853953187

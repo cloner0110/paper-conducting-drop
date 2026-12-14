@@ -70,7 +70,7 @@ does not affect the deformation history.
 
 ## Results (2026-12-07)
 
-`comparison.txt` is the output of `manuscript/figures/scripts/plotCodeComparison.py`, which also
+`comparison.txt` is the output of `journal/figures/scripts/plotCodeComparison.py`, which also
 draws the figure.
 
 `pulseB` (viscous). The two codes agree over the whole run. D differs by less than 0.005 at

@@ -1,0 +1,59 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Numerical method}
+\label{sec:method}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent
+Equations~\eqref{eq:momentum} to \eqref{eq:charge} are solved with interDielectricFoam, a solver written by the authors with the open-source finite-volume library OpenFOAM v2312. It extends the two-phase solver interFoam \citep{deshpande2012}. The two liquids are described by one set of equations on a fixed mesh, and the volume fraction $\alpha$ of the drop liquid marks the interface. The volume fraction is advected using a bounded algebraic scheme with an interface-compression flux. The pressure and velocity are coupled using the PIMPLE algorithm with three pressure corrections per time step.
+
+\subsection{Electric problem}
+\label{sec:method_electric}
+
+\noindent
+The charge density and the potential are advanced after each update of the volume fraction. Convection of the charge with the flow gives an intermediate charge density $q^*$. Ohmic conduction is then treated implicitly and combined with Gauss's law. Writing the conduction step as $q^{n+1} = q^* + \Delta t\, \nabla \cdot (K \nabla \phi^{n+1})$ and replacing $q^{n+1}$ with Gauss's law gives one equation for the new potential,
+\begin{equation}
+\nabla \cdot \left[ \left( \varepsilon + \Delta t\, K \right) \nabla \phi^{n+1} \right] = - q^*,
+\label{eq:implicitCharge}
+\end{equation}
+after which the charge density follows from Gauss's law with the same face coefficients. Treating conduction implicitly removes the restriction it would otherwise impose on the time step. The time step resolves the motion of the interface on the capillary time scale. The initial charging of the drop occurs over a much shorter time (Equation~\eqref{eq:mw}) and is not resolved.
+
+\noindent
+At the cell centres and faces, the permittivity and conductivity are calculated using the harmonic mean of the values in the two liquids, weighted by the volume fraction. The electric force is evaluated on the cell faces as $q E_n - \tfrac{1}{2} |\bE|^2\, \partial \varepsilon / \partial n$, where $E_n$ is the component of the field normal to the face. This is the divergence of the Maxwell stress of Equation~\eqref{eq:maxwell} written as a force density. It enters the pressure equation together with the surface tension force, so that the two forces and the pressure gradient are discretised in the same way.
+
+\subsection{Surface tension}
+\label{sec:method_tension}
+
+\noindent
+Surface tension is included as a force $\gamma \kappa \nabla \alpha$ concentrated at the interface \citep{brackbill1992}. In interFoam the curvature $\kappa$ is computed from the volume fraction itself, which changes from zero to one over a few cells. Section~\ref{sec:ver_curvature} shows that a slightly deformed drop relaxes too slowly with this discretisation. We therefore calculate the curvature from a level set, following the coupled volume-of-fluid and level-set method of \citet{albadawi2013} as implemented by \citet{taran2026interLevelSetFoam}.
+
+\noindent
+At each time step, the signed distance $d$ from the interface is reconstructed from the volume fraction. The initial estimate is $d_0 = (2\alpha - 1)\, 0.75\,h$, where $h$ is the cell size at the interface. The distance function is obtained by solving the following equation in pseudo-time $\tilde{t}$,
+\begin{equation}
+\frac{\partial d}{\partial \tilde{t}} = \mathrm{sign}(d_0) \left( 1 - |\nabla d| \right),
+\label{eq:redistance}
+\end{equation}
+using $N$ explicit steps of size $0.1\,h$. This procedure is referred to as re-distancing. The curvature is $\kappa = -\nabla \cdot (\nabla d / |\nabla d|)$, and the force is $\gamma \kappa \nabla H$, where $H$ is a smoothed step function of $d$ with a half-width of $1.5\,h$. The level set thus determines the curvature and the distribution of the surface tension force. Mass conservation and the material properties are still based on the volume fraction.
+
+\noindent
+\citet{albadawi2013} determined the number of re-distancing steps by dividing the half-width of the smoothed step function by the pseudo-time step. For the values given above, this gives $N = 15$. Section~\ref{sec:ver_curvature} shows that $N=40$ recovers the small-deformation relaxation time to within $2\%$ in our tests. We use this value for the pulse simulations.
+
+\subsection{Time step}
+\label{sec:method_timestep}
+
+\noindent
+The time step is adapted so that the Courant number stays below $0.5$, and below $0.25$ at the interface. Surface tension is explicit, so the time step is also kept below half of the capillary limit $\sqrt{\bar{\rho}\, h^3 / (2 \pi \gamma)}$, where $\bar{\rho}$ is the mean density \citep{brackbill1992,dennerVanWachem2015}. In all the cases considered, the capillary limit imposes the more restrictive condition on the time step.
+
+\subsection{Domain, mesh and boundary conditions}
+\label{sec:method_domain}
+
+\noindent
+The axisymmetric problem is solved on a wedge mesh one cell thick in the azimuthal direction. The axis $x$ runs along the field and $r$ is the radial coordinate, with the centre of the drop at the origin. The domain is $-10a \le x \le 10a$ and $0 \le r \le 10a$, with the two electrodes at $x = \pm 10a$. A block $|x| \le 2a$, $r \le 2a$ around the drop has a uniform cell size of $a/40$. Outside this block the cells grow by at most $10\%$ from one cell to the next. The mesh has $27\,378$ cells. Section~\ref{sec:ver_forced} gives the effect of the cell size on the peak deformation.
+
+\noindent
+During the pulse, one electrode is grounded and the potential of the other is set to give an electric field of strength $E$. Both electrodes are grounded at the end of the pulse. The outer radial boundary has zero normal gradient of the potential and of the velocity, and the electrodes are no-slip walls. Section~\ref{sec:ver_forced} quantifies the change in peak deformation when the electrodes and the outer boundary are moved to $20a$.
+
+\subsection{Deformation of the drop}
+\label{sec:method_deformation}
+
+\noindent
+The position of the interface is obtained by linear interpolation between cell centres to locate $\alpha=0.5$. The half-length $L$ is measured along the axis of symmetry and the equatorial radius $B$ in the plane $x = 0$. The deformation $D$ of Equation~\eqref{eq:deformation} is evaluated every $0.05\,\tic$, and the peak deformation of a run is the largest of these values. We linearly interpolate $D(t)$ to obtain $D(\tp)$ when switch-off falls between outputs. The time at which the largest value is recorded is taken as the time of the peak. A delay shorter than the sampling interval is therefore difficult to distinguish from a peak at switch-off.

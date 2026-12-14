@@ -2,9 +2,9 @@
 """Figure of the surface-tension verification: a drop with no electric field.
 
 Usage (from the repository root):
-  .venv/bin/python manuscript/figures/scripts/plotCurvature.py
+  .venv/bin/python journal/figures/scripts/plotCurvature.py
 
-Writes manuscript/figures/curvatureCheck.pdf from the D.csv files of
+Writes journal/figures/curvatureCheck.pdf from the D.csv files of
 studies/00-hydroChecks (stock interFoam curvature) and studies/04-levelSetCurvature
 (level-set curvature):
   (a) relaxation of a slightly prolate drop at 40 cells per radius against the creeping-flow

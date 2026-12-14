@@ -2,14 +2,14 @@
 """Figure of the peak deformation of the runs against the product of pulse strength and length.
 
 Usage (from the repository root):
-  .venv/bin/python manuscript/figures/scripts/plotImpulse.py
+  .venv/bin/python journal/figures/scripts/plotImpulse.py
 
 Reads studies/07-pulseMap/results.csv and uses the runs themselves, not the regression model:
 all runs with a known peak (fit and test runs) whose peak comes after the end of the pulse.
   (a) peak deformation against Ca_E t_p/t_ic, in four bands of the Ohnesorge number, with the
       line of the mean ratio of the band with the smallest Ohnesorge numbers
   (b) the ratio of the peak deformation to Ca_E t_p/t_ic against the Ohnesorge number
-Writes manuscript/figures/impulseScaling.pdf and prints the numbers quoted in the paper.
+Writes journal/figures/impulseScaling.pdf and prints the numbers quoted in the paper.
 """
 import csv
 import os

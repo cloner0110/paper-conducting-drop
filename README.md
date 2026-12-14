@@ -15,7 +15,7 @@ All runs of the paper were made with commit `d25e18e` of the solver.
 
 | Folder | Content |
 |---|---|
-| `manuscript/` | LaTeX source of the paper, the figures, and the scripts that draw them. |
+| `journal/` | LaTeX source of the paper, the figures, and the scripts that draw them. |
 | `caseTemplate/` | The base case. Every case of the paper is made from it by `studies/tools/setupCase.py`. |
 | `studies/tools/` | Scripts that set up a case, run it, measure the deformation and manage a queue of runs. |
 | `studies/00-hydroChecks/` | Drop with no field and the curvature of interFoam. |
@@ -57,31 +57,24 @@ Each study has an `Allrun` script and a `README.md` with its results. The job li
 - `Allrun <batch>` runs a job list.
 - `collect.py` writes `results.csv`, one line per run, from the run folders.
 - `surrogate.py` fits the Gaussian-process regression, tests it and chooses new pulses.
-- `paperNumbers.py` prints the numbers quoted in Section 5 of the paper into `paperNumbers.txt`.
-- `limitModels.txt` and `dropSize.txt` hold the numbers quoted in Section 6. They are printed by
-  the figure scripts `plotLimits.py` and `plotDropSize.py`.
-
-The regression and the figures need Python 3 with the packages of `requirements.txt`:
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-```
-
-```bash
-.venv/bin/python studies/07-pulseMap/surrogate.py
-```
+- `paperNumbers.py`, `limitModels.txt` and `dropSize.txt` document the original study calculations.
+- [The manuscript analysis](journal/README.md) reproduces the reported results from these records.
 
 ## Figures and paper
 
-```bash
-cd manuscript/figures/scripts && for f in plotCurvature plotCodeComparison plotPulseResponse plotSurrogate plotImpulse plotLimits plotDropSize; do ../../../.venv/bin/python $f.py; done
-```
+With the Python packages in `requirements.txt` installed, run the following from the repository root.
 
 ```bash
-cd manuscript && latexmk -pdf article.tex
+python3 journal/scripts/analysis.py > journal/analysis.txt
+python3 journal/scripts/check.py
+python3 journal/scripts/figures.py
 ```
 
-The views of the drop in the figure of the response to one pulse are drawn by
-`plotPulseResponse.py` from the outlines of the images in `manuscript/figures/snapshots/`.
-These images are rendered with ParaView by `studies/tools/renderDrop.py` from the fields of
-the two runs, which are not stored here.
+The LaTeX source includes all figures and table rows. To compile the paper directly, run
+
+```bash
+cd journal && latexmk -pdf -halt-on-error -interaction=nonstopmode article.tex
+```
+
+The drop profiles use the images in `journal/figures/snapshots/`. ParaView rendered these images
+with `studies/tools/renderDrop.py` from the two pulse simulations.

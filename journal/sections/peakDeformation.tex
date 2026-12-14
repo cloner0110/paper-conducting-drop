@@ -1,0 +1,143 @@
+\section{Peak deformation under a single pulse}
+\label{sec:peakDeformation}
+
+\subsection{Elongation after switch-off}
+\label{sec:pd_response}
+
+\noindent
+Figure~\ref{fig:pulseResponse} compares two pulses at $\CaE=0.4$, nearly twice the static threshold, and $\lambda=0.1$. For $\Oh=0.1$ and a pulse duration of $T=1.25$, the deformation at the end of the pulse is $0.374$. The liquid continues to move towards the poles and the deformation rises to $0.445$ at $t=1.80\,\tic$, a further increase of $19\%$. The drop is almost cylindrical with rounded ends near the peak. During retraction a shallow waist develops, visible at $2.50\,\tic$.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/pulseResponse.pdf}
+\caption{Response to a rectangular pulse with $\CaE=0.4$ and $\lambda=0.1$. (a) $\Oh=0.1$, $T=1.25$. (b) $\Oh=1$, $T=3$. The shaded interval ends at switch-off (vertical dashed line). Diamonds mark the peak. Circles give the times of the profiles in (c) and (d), drawn from the interface at a common scale. The field acts along the horizontal axis.}
+\label{fig:pulseResponse}
+\end{figure}
+
+\noindent
+At $\Oh=1$ the longer pulse, $T=3$, produces a similar deformation at switch-off ($0.340$), but the peak is only $0.347$ and occurs $0.15\,\tic$ later. The drop remains close to a spheroid. The increase in deformation after switch-off is smaller in the second case. Since the pulse duration also differs between the two cases, the difference cannot be attributed to viscosity alone.
+
+\subsection{Determination of the peak deformation}
+\label{sec:pd_surrogate}
+
+\noindent
+We performed 100 simulations over the parameter ranges given in Table~\ref{tab:ranges}, in addition to the verification runs. In each case, the drop was initially spherical and at rest. The simulations were scheduled to run until $\tp+3\,\tic$. Starting $0.3\,\tic$ after the pulse ended, we checked the decrease in deformation at each output time. Let $D_{\mathrm{max,run}}$ denote the largest deformation recorded up to that time. The solver was asked to stop when both of the last two values were below this maximum by more than $\max(0.004,0.05D_{\mathrm{max,run}})$. This criterion does not exclude a later, larger peak or determine the final shape of the drop.
+
+\noindent
+Simulations were also stopped if $L$ exceeded $1.9a$, just inside the edge of the uniform mesh. Fifteen runs reached this limit with $D$ between $0.443$ and $0.476$. These values provide lower bounds on the peak deformation. We excluded two further runs in which a one-cell-wide thread appeared at the poles or a one-cell-thick sheet appeared near the equator. In these two runs, $L$ or $B$ differed by more than $0.02a$ from an independent estimate obtained by integrating the volume fraction along the axial row or the equatorial columns. In all other runs the differences were at most $0.013a$. At this resolution, it is unclear whether either drop would break up. In particular, the thread at $\CaE=0.202$, $\Oh=0.055$ and $T=9.78$ does not establish a subcritical breakup threshold.
+
+\noindent
+Of the 83 simulations retained, 81 met the criterion for the decrease in deformation. The peak deformations in the two remaining cases were $0.00289$ and $0.00459$. By the end of each run, the decrease was still smaller than the prescribed margin. Both peaks were included in the regression. Section~\ref{sec:regression} examines the effect of excluding small peaks. The largest retained peak is $0.445$. We restrict the plotted predictions to approximately $D_{\max}\leq0.4$.
+
+\noindent
+In 72 of 83 runs, the peak was recorded after the field was removed. In 63 cases, the delay exceeded one output interval. In 49 of these, the increase $D_{\max}-D(\tp)$ also exceeded the difference of $0.004$ obtained in the mesh study of Section~\ref{sec:ver_forced}. Among cases with $T<1.5$ and a delayed peak, the median $D_{\max}/D(\tp)$ was $1.56$ for $\Oh<0.15$ (22 cases) and $1.19$ for $\Oh>0.5$ (16 cases). Since the sampling was non-uniform, these counts apply only to the cases considered.
+
+\subsection{Regression of the peak deformation}
+\label{sec:regression}
+
+\noindent
+The input parameters for the first 40 simulations were selected by Latin hypercube sampling \citep{McKay1979LHS}. Each input range was divided into equal intervals on the scale in Table~\ref{tab:ranges}, with one sample per interval. The peak deformation could be determined in 33 cases. In the remaining seven cases, the simulations were stopped when the drop reached the prescribed length limit. We refer to these records as truncated.
+
+\noindent
+A Gaussian process (GP) was used to interpolate the peak deformation and estimate the uncertainty in the prediction \citep{Sacks1989DACE,Rasmussen2006GPML}. The uncertainty in the prediction guided the choice of additional simulations \citep{Goncalves2020Surrogate}. In the initial fit, we assigned a provisional peak of $0.45$ to the seven truncated records. We then selected 15 pulses with a predicted peak below $0.4$ and a large standard deviation in the prediction. Five of these simulations also reached the length limit. All truncated records were excluded from subsequent fits.
+
+\noindent
+The next 15 pulses were selected using the ratio of the estimated standard deviation to the predicted peak. We chose five pulses with a large ratio in each of the ranges $0.08$--$0.15$, $0.15$--$0.25$ and $0.25$--$0.35$ of the predicted peak deformation. One simulation reached the length limit and two were excluded because of the thin thread or sheet described above. Thus, $33+10+12=55$ cases were used to fit the final model.
+
+\noindent
+To select the quantity to be fitted, we omitted each of the initial 33 cases in turn and predicted its peak deformation from the remaining cases. In this leave-one-out test, fitting $\ln D_{\max}$ gave a root-mean-square error (RMSE) of $0.018$ in $D_{\max}$. Fitting the untransformed peak, the ratio to the weak-field value $9\CaE/16$, or the logarithm of that ratio gave errors of $0.033$--$0.039$. We use $\ln D_{\max}$ for the final fit.
+
+\noindent
+Each input is scaled to $[0,1]$. We use a Mat\'ern covariance function of smoothness $5/2$ with a separate length scale for each input and an additive white-noise term. The length scale determines how rapidly the correlation decreases as the input varies. We standardise $\ln D_{\max}$ and maximise the marginal likelihood using scikit-learn \citep{Pedregosa2011Scikit}. The length scales for $\CaE$, $\Oh$, $\lambda$ and $T$ are $1.85$, $2.26$, $20$ and $1.52$, respectively.
+
+\noindent
+Let $m$ and $s$ be the conditional mean and standard deviation of $\ln D_{\max}$, including the fitted noise in the predictive variance. We report the median $\widehat D=\exp(m)$ and the pointwise band $[\exp(m-s),\exp(m+s)]$. At each set of inputs, this band extends one standard deviation on either side of the mean on the logarithmic scale. The discrepancies between numerical methods in Section~\ref{sec:crosscode} are a separate source of uncertainty.
+
+\noindent
+The first 15 pulses withheld from the fit were drawn at random over the full input ranges. Two exceeded the length limit and nine of the other 13 had $D_{\max}<0.1$. We used these results to decide how to treat truncated runs. For an independent test, we drew a further 15 pulses at random from those for which the model trained on 43 cases predicted peaks between $0.1$ and $0.4$. A peak was obtained in each case. Neither set was used to fit the GP.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Errors in peak deformation on withheld records. Relative RMSE is the root mean square of $(\widehat D-D_{\max})/D_{\max}$. The first set was used to decide how to treat truncated records. The second set was reserved for testing.}
+\label{tab:surrogate}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrr}
+\toprule
+Set & Cases & RMSE & Maximum absolute error & Relative RMSE\\
+\midrule
+Development check & 13 & 0.0034 & 0.0067 & $5.9\%$\\
+Independent test & 15 & 0.0095 & 0.0300 & $3.8\%$\\
+Pooled & 28 & 0.0073 & 0.0300 & $4.9\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+We compared the predictions for these two sets after each addition to the training data. With $\ln D_{\max}$ fitted in all three cases, the RMSE in $D_{\max}$ decreased from $0.0237$ for 33 training cases to $0.0183$ for 43 and $0.0073$ for 55. Both the number of simulations and their input parameters changed between fits. Although the fitted length scale for $\lambda$ reached its upper bound, omitting $\lambda$ increased the combined RMSE from $0.0073$ to $0.0166$.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/surrogateTest.pdf}
+\caption{(a) Leave-one-out predictions for the 55 training cases and predictions for the two withheld sets. The line denotes equality. (b) Predicted minus computed peak deformation for the withheld cases. The ends of each bar give the differences between the limits of the GP prediction band and the computed peak.}
+\label{fig:surrogateTest}
+\end{figure}
+
+\noindent
+Table~\ref{tab:surrogate} and Figure~\ref{fig:surrogateTest} show the errors. The largest error in the independent test set occurs at $\CaE=0.210$, $\Oh=0.058$ and $T=2.35$, where the predicted and computed peaks are $0.313$ and $0.343$, respectively. Of the 28 withheld peaks, one lies within $0.02$ of $0.1$, four lie within the same distance of $0.2$ and none lies within this distance of $0.3$. Only one prediction lies on the opposite side of a prescribed level from the simulated peak. In this case, the simulated peak is $0.194$ and the predicted peak is $0.205$. All 28 observations fall inside the pointwise band. However, the accuracy of the predicted pulse duration for $D_s=0.3$ cannot be assessed from these cases alone.
+
+\noindent
+The leave-one-out RMSE over the 55 training cases is $0.0245$, with a largest error of $0.1015$. Several of the additional simulations were carried out near the limits of the parameter ranges. When one of these cases is omitted, few cases with similar input parameters may remain. When the three training peaks below $0.01$ are excluded, the RMSE is $0.0081$ for the independent test set and $0.0069$ for both sets combined. We retain the model fitted to all 55 training cases.
+
+\noindent
+For each of the 15 truncated records, we evaluated the GP for a pulse ending at the time the simulation was stopped. The predicted peak exceeded $0.4$ in 12 cases. In the other three, the predicted peaks ranged from $0.34$ to $0.37$, although the drops had already exceeded these deformations when the simulations were stopped. The GP can therefore underestimate the peak deformation near the upper limit of the range considered.
+
+\subsection{Pulse duration at a prescribed deformation}
+\label{sec:pd_map}
+
+\noindent
+Figure~\ref{fig:peakAgainstPulse} shows the variation of the predicted peak deformation with pulse duration for two Ohnesorge numbers at $\lambda=0.1$. For $\CaE=0.1$ and $\Oh=0.1$, the predicted peak reaches $0.098$ before falling slightly to $0.092$ at $T=10$. Both exceed the steady value of about $0.069$. At $\Oh=1$ the prediction is $0.069$ at $T=10$. Inertial overshoot can thus raise the maximum even when a steady shape exists.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/peakAgainstPulse.pdf}
+\caption{Median GP predictions and pointwise bands versus pulse duration at $\lambda=0.1$. Diamonds denote the two OpenFOAM verification peaks at $\CaE=0.4$. Each curve is plotted up to the last point before the predicted peak exceeds $0.4$. The diamond for the inertial pulse lies beyond this limit.}
+\label{fig:peakAgainstPulse}
+\end{figure}
+
+\noindent
+For long pulses, the predicted peak sometimes decreases slightly with increasing pulse duration. Two pulses of equal strength give identical deformation histories until the shorter pulse ends. Since the drop may continue to elongate after switch-off, this agreement alone does not determine which peak is larger. We show the unadjusted predictions in Figure~\ref{fig:peakAgainstPulse}. To assess the effect of these decreases, we calculated the running maximum of the predicted peak over 401 logarithmically spaced durations. At each duration we retained the largest value obtained so far. With this adjustment, the predicted peaks for the withheld cases changed by at most $0.0004$ and the pooled RMSE increased from $0.00733$ to $0.00734$. At $\CaE=0.2$, $\Oh=0.1$, $\lambda=0.1$ and $T=10$ the same adjustment raises the prediction from $0.282$ to $0.295$.
+
+\noindent
+For fixed $\CaE$, $\Oh$ and $\lambda$, we seek the shortest pulse for which the predicted peak deformation reaches or exceeds a prescribed value $D_s$. We refer to this duration as the first crossing and denote its dimensionless value by $T_s$,
+\begin{equation}
+T_s=\inf\{T\in[0.1,10]\mid\widehat D(T)\geq D_s\}.
+\label{eq:crossing}
+\end{equation}
+If the predicted peak remains below $D_s$ throughout the sampled range, no crossing is reported. The contours in Figure~\ref{fig:contours} were obtained from the running maximum described above. For Table~\ref{tab:crossings}, we located the first interval on the logarithmic grid in which the predicted peak reached $D_s$. We then solved $\widehat D(T_s)=D_s$ within this interval. We repeated this calculation at both limits of the prediction band. The resulting range indicates the sensitivity of the estimated duration to the predicted peak. It is not a simultaneous confidence interval for the contour.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/deformationLimits.pdf}
+\caption{Shortest predicted pulse durations for three prescribed deformations at $\lambda=0.1$. Each coloured region extends between the durations obtained from the two limits of the pointwise prediction band. Grey denotes a running maximum above $0.4$. The dotted line marks the steady threshold $\CaE=0.204$ \citep{dubashMestel2007jfm}.}
+\label{fig:contours}
+\end{figure}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Shortest dimensionless pulse duration $T_s=\tp/\tic$ predicted by the GP for each prescribed deformation at $\lambda=0.1$. The last column gives the durations obtained from the upper and lower limits of the prediction band for $D_s=0.3$.}
+\label{tab:crossings}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccrrrr}
+\toprule
+$\CaE$ & $\Oh$ & $D_s=0.1$ & $D_s=0.2$ & $D_s=0.3$ & Band crossings at $0.3$\\
+\midrule
+\inputTableRows sections/crossingRows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The two pulses of Section~\ref{sec:crosscode} were also excluded from the fit. For the inertial pulse, the predicted peak of $0.433$ and the computed peak of $0.445$ both exceed the nominal range of the regression. For the viscous pulse, the GP predicts $0.313$, whereas both solvers give $0.347$ to three decimal places. The computed peak exceeds the upper limit of the prediction band ($0.341$). The error of $0.034$ is larger than any of the errors in Table~\ref{tab:surrogate}.
+
+\noindent
+The deformation history of the viscous drop also provides a check on the duration predicted for a prescribed deformation. If the field is removed at time $t$, the maximum deformation over the entire record cannot be smaller than $D(t)$. At $t/\tic=2.80$ the viscous verification run gives $D=0.319$ in OpenFOAM and $0.317$ in Basilisk. However, the GP predicts a peak of $0.295$ for a pulse of that duration. Both codes first record $D>0.3$ at $2.65\,\tic$, so the limiting duration for this case is at most $2.65\,\tic$, compared with the median estimate of $2.86\,\tic$. If the drop continues to elongate after the field is removed, an even shorter pulse may be sufficient. Likewise, both records already exceed $0.2$ at $1.80\,\tic$. If the deformation must remain below a prescribed value, the pulse duration obtained from Table~\ref{tab:crossings} should therefore be checked independently.

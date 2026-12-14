@@ -2,7 +2,7 @@
 """Figure of the peak deformation of the runs against two linear models of the drop.
 
 Usage (from the repository root):
-  .venv/bin/python manuscript/figures/scripts/plotLimits.py
+  .venv/bin/python journal/figures/scripts/plotLimits.py
 
 Reads studies/07-pulseMap/results.csv and uses the runs with a known peak (fit and test runs),
 not the regression model. The peak deformation is divided by 9/16 Ca_E, the steady deformation
@@ -17,7 +17,7 @@ of a conducting drop in a weak field.
 The symbols separate the runs with D_max below and above 0.1. Runs with D_max below 0.01 are
 left out, because the uncertainty of the deformation of a weakly deformed drop, 0.004, is a
 large part of such a peak.
-Writes manuscript/figures/limitModels.pdf and prints the numbers quoted in the paper.
+Writes journal/figures/limitModels.pdf and prints the numbers quoted in the paper.
 """
 import csv
 import os

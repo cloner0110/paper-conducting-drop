@@ -1,0 +1,160 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Electric impulse and the delayed peak}
+\label{sec:disc_kinds}
+
+\noindent
+At $\Oh=0.1$ the duration required to reach a given deformation falls approximately in inverse proportion to the electric capillary number. In Table~\ref{tab:crossings}, doubling $\CaE$ from $0.25$ to $0.5$ reduces the predicted duration for $D_s=0.1$ from $0.49$ to $0.24$. For $D_s=0.2$ the corresponding durations are $1.00$ and $0.47$. This dependence suggests expressing the peak deformation in terms of the dimensionless electric impulse
+\begin{equation}
+I=\CaE T=\frac{\varepsilon_c E^2\tp}{\sqrt{\rho_c\gamma a}} .
+\label{eq:impulse}
+\end{equation}
+The numerator is the product of the electric stress scale $\varepsilon_c E^2$ and the pulse duration. Since the electric forces at the two poles act in opposite directions, the drop elongates without a net change in its linear momentum. At $\Oh=1$, the product $\CaE T_s$ for $D_s=0.2$ falls from $0.94$ to $0.68$ over the same range of field strengths. For this more viscous case, the impulse alone is therefore insufficient to determine the peak deformation.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/impulseScaling.pdf}
+\caption{Peak deformation in the 72 simulations in which the maximum was recorded after the field was removed. (a) Peak deformation versus dimensionless impulse. The solid line is $D_{\max}=0.834I$ and the dashed line is the inviscid short-pulse limit. (b) The ratio $D_{\max}/I$ versus $\Oh$. Horizontal lines give the mean ratio in each range of the Ohnesorge number. The lowest range is divided at $\Oh=0.1$. The dashed line is the inviscid limit.}
+\label{fig:impulseScaling}
+\end{figure}
+
+\noindent
+Figure~\ref{fig:impulseScaling} shows how the computed peak deformation varies with the electric impulse. Among the 27 delayed peaks at $\Oh<0.2$, $I$ ranges from $0.016$ to $0.56$. The ratio $D_{\max}/I$ ranges from $0.61$ to $1.03$, with mean $0.834$ and sample standard deviation $0.100$. Its mean is $0.876$ for the 17 cases below $\Oh=0.1$ and $0.763$ for the other ten. Restricting the comparison to $T<0.5$ gives a mean of $0.828$ in 12 cases. Requiring both an increase greater than $0.004$ and a delay longer than one output interval gives a mean of $0.849$ in 25 of the original 27 cases.
+
+\noindent
+For a given drop at $\Oh<0.2$, pulses with similar $E^2\tp$ therefore tend to produce similar peak deformations. However, the mean value of $D_{\max}/I$ depends on the range of viscosities, field strengths and durations considered. It applies only to drops that continue to elongate after the pulse, a condition that may be unknown when selecting the pulse duration.
+
+\subsection{Inviscid and creeping-flow limits}
+\label{sec:disc_models}
+
+\noindent
+To first order in the electric capillary number, the steady deformation of a conducting drop is $D_e=9\CaE/16$ \citep{okonskiThacher1953,allanMason1962}. In the second mode of oscillation, the drop alternates between prolate and oblate shapes. For two inviscid liquids of equal density, the angular frequency of this mode is \citep{lamb1932}
+\begin{equation}
+\omega^2=\frac{24\gamma}{5\rho_c a^3},\qquad \Omega=\omega\tic=\sqrt{24/5}.
+\label{eq:omega}
+\end{equation}
+When the field is applied at $t=0$ and held constant, the linear solution is $D_e(1-\cos\omega t)$. For a rectangular pulse, the response to a second step applied at $t=\tp$ is subtracted from the first. After the field is removed, the deformation is
+\begin{equation}
+D(t)=2D_e\sin(\omega\tp/2)\sin[\omega(t-\tp/2)] .
+\end{equation}
+For $\omega\tp<\pi$ the first maximum occurs at $\tp/2+\pi/(2\omega)$. For longer pulses, the deformation reaches $2D_e$ while the field is still applied. The largest deformation over both intervals is therefore
+\begin{equation}
+D_{\max}^{(i)}=2D_e
+\begin{cases}
+\sin(\Omega T/2),&\Omega T\leq\pi,\\
+1,&\Omega T>\pi.
+\end{cases}
+\label{eq:oscillator}
+\end{equation}
+For $\Omega T\ll1$, the peak is $D_{\max}^{(i)}\simeq(9\Omega/16)I=1.232I$. In contrast, the deformation at switch-off grows quadratically with duration, $D(\tp)\simeq D_e(\Omega T)^2/2$. Thus the linear model predicts $D_{\max}/D(\tp)\simeq2/(\Omega T)$ for short pulses. Although the deformation at the end of a short pulse is small, the liquid is still moving towards the poles and the drop continues to elongate.
+
+\noindent
+In creeping flow the drop approaches $D_e$ with the time constant in Equation~\eqref{eq:tauES} and relaxes monotonically when the field is removed. Its maximum occurs at switch-off,
+\begin{equation}
+D_{\max}^{(v)}=D_e[1-\exp(-\tp/\tau)].
+\label{eq:relaxation}
+\end{equation}
+For $\tp\ll\tau$, the peak deformation is again proportional to $I$. The coefficient $9\tic/(16\tau)$ now depends on the viscosities of both liquids. The time of the peak distinguishes the two limits for a short pulse. In creeping flow the peak occurs at the end of the pulse, whereas in the inviscid limit it occurs later.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/limitModels.pdf}
+\caption{Simulated peak divided by the steady weak-field deformation $D_e$. (a) The 35 cases with $\Oh<0.2$ and the inviscid prediction of Equation~\eqref{eq:oscillator}. (b) The 16 cases with $\Oh>1.5$ and the creeping-flow prediction of Equation~\eqref{eq:relaxation}. We omit peaks below $0.01$ in all linear-model comparisons.}
+\label{fig:limitModels}
+\end{figure}
+
+\noindent
+The three peak deformations below $0.01$ are of the same order as the variation with mesh size in the weak-field test. We use the remaining 80 records for the linear-model comparisons. In Figure~\ref{fig:limitModels}(a) the computed peaks for the ten slightly deformed drops ($D_{\max}<0.1$) are $0.56$--$0.73$ times the inviscid predictions. The mean ratio drops from $0.70$ to $0.61$ between the five cases below $\Oh=0.1$ and the five above it. For the 12 short pulses with $\Oh<0.2$ and $T<0.5$, the delay is $0.42$--$0.68\,\tic$, comparable to the inviscid prediction $(0.717-T/2)\tic$. The eight low-$\Oh$ peaks reached during forcing occur between $1.75$ and $2.70\,\tic$, later than the inviscid half-period of $1.43\,\tic$.
+
+\noindent
+Nine of the 25 larger peaks in Figure~\ref{fig:limitModels}(a) exceed the inviscid prediction. All nine have $T>1.2$. As the poles sharpen, the local electric stress changes with the shape, whereas the forcing in Equation~\eqref{eq:oscillator} is evaluated on the sphere. At high $\Oh$ the linear relaxation model predicts the smaller peak deformations to within about $20\%$, but the six larger peaks in Figure~\ref{fig:limitModels}(b) are $1.24$--$1.84$ times its prediction. Neither linear limit describes the loss of steady shapes near the critical field.
+
+\subsection{Effect of viscous damping}
+\label{sec:damping}
+
+\noindent
+Figure~\ref{fig:limitModels}(a) shows that the inviscid model overestimates the peak deformation of slightly deformed drops even at low $\Oh$. To account for viscous damping, we describe the drop as a damped oscillator following \citet{vivacqua2016}. The natural frequency is taken from Equation~\eqref{eq:omega}. The damping coefficient is chosen such that neglecting the acceleration gives the creeping-flow equation. With $u=t/\tic$, $b=\tau/\tic$ and primes denoting derivatives with respect to $u$, this gives
+\begin{equation}
+D''+\Omega^2 b D'+\Omega^2D =
+\Omega^2D_e\,\mathbf{1}_{0<u<T},\qquad D(0)=D'(0)=0 .
+\label{eq:damping}
+\end{equation}
+The function $\mathbf{1}_{0<u<T}$ is equal to one during the pulse and zero afterwards. The damping ratio $\Omega b/2$ follows from the two limiting solutions without fitting a coefficient to the simulations. When both liquids have low viscosities, the viscous layer near the interface also contributes to damping \citep{millerScriven1968}. This layer is not resolved in the present model.
+
+\noindent
+Equation~\eqref{eq:damping} is solved using the matrix exponential for the intervals during and after the pulse. The deformation $D$ and its rate of change $D'$ are continuous at the end of the pulse. If the deformation is still increasing at the end of the pulse and no earlier maximum has occurred, we follow the motion until $D'$ first vanishes. Otherwise we use the first maximum reached during the pulse. For a pulse short compared with both the oscillation and damping times, integrating Equation~\eqref{eq:damping} gives $D'(T)\simeq\Omega^2D_e T$. For an underdamped drop with $\zeta=\Omega b/2<1$, the subsequent free response gives
+\begin{equation}
+\frac{D_{\max}}{I}\simeq
+\frac{9\Omega}{16}
+\exp\!\left[-\frac{\zeta\arccos\zeta}{\sqrt{1-\zeta^2}}\right].
+\label{eq:attenuation}
+\end{equation}
+With $v=u-T$, the leading term in the deformation after the pulse is proportional to
+$e^{-\zeta\Omega v}\sin(\Omega\sqrt{1-\zeta^2}\,v)$, with its first maximum at $\Omega\sqrt{1-\zeta^2}\,v=\arccos\zeta$. The exponential factor in Equation~\eqref{eq:attenuation} accounts for the reduction in peak deformation due to viscous damping between the end of the pulse and the first maximum. It tends to unity as $\zeta$ tends to zero. The comparisons with the simulations use the solution of Equation~\eqref{eq:damping} for the actual pulse duration.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/damping.pdf}
+\caption{Damped oscillator of Equation~\eqref{eq:damping} compared with 80 simulated peaks. (a) Model prediction versus simulation. (b) Ratio of predicted to simulated peak versus pulse duration. The lines mark equality. Colours and symbols distinguish the three viscosity ranges.}
+\label{fig:damping}
+\end{figure}
+
+\noindent
+For the 31 cases with $0.01\leq D_{\max}<0.1$, the RMSE in peak deformation is $0.135$ for the inviscid model, $0.041$ for the creeping-flow model and $0.0079$ for the damped oscillator. These errors include the full range of viscosities. For the ten cases with $\Oh<0.2$, including viscous damping reduces the RMSE of the inviscid model from $0.0274$ to $0.0099$. For the ten cases with $\Oh>1.5$, the creeping-flow model and the damped oscillator give similar errors of $0.0056$ and $0.0054$, respectively.
+
+\noindent
+For the 49 peaks at or above $0.1$, the damped model has an RMSE of $0.0778$. Figure~\ref{fig:damping} shows the tendency to underestimate large responses. Since the cases were grouped according to the simulated peak, these errors cannot be used to select a model before the peak is known.
+
+\noindent
+For the 15 independent test cases, the inviscid and creeping-flow models give RMSEs of $0.112$ and $0.102$, respectively. The corresponding values for the damped oscillator and the GP are $0.0594$ and $0.0095$. The test set contains mainly moderate and large deformations, for which the linear models are less accurate.
+
+\subsection{Effect of the initial drop radius on the peak deformation}
+\label{sec:disc_size}
+
+\noindent
+At fixed field strength, pulse duration and liquid properties, $\CaE\propto a$ while $T\propto a^{-3/2}$ and $\Oh\propto a^{-1/2}$. In the inviscid limit, the pulse lasts at least half an oscillation period for sufficiently small drops, and $D_{\max}^{(i)}=2D_e\propto a$. For large drops, the pulse is short compared with the oscillation period and the dimensionless impulse decreases as $a^{-1/2}$. The maximum deformation thus occurs at an intermediate radius.
+
+\noindent
+Let $x=\omega\tp/2$. In the interval $0<x<\pi/2$, the peak deformation varies with radius as $a\sin x$, where $\mathrm{d}x/\mathrm{d}a=-3x/(2a)$. The stationary point satisfies
+\begin{equation}
+\sin x-\tfrac32x\cos x=0,\qquad
+\tan x_*=\tfrac32x_* .
+\label{eq:radiusRoot}
+\end{equation}
+Since $\tan x/x$ increases from one to infinity on this interval, the positive root $x_*=0.9674$ is unique. Substituting Equation~\eqref{eq:omega} gives
+\begin{equation}
+T_*=\frac{2x_*}{\Omega}=0.8831,\qquad
+a_*=\left(\frac{\gamma\tp^2}{\rho_c T_*^2}\right)^{1/3}
+\simeq 1.086\left(\frac{\gamma\tp^2}{\rho_c}\right)^{1/3}.
+\label{eq:optimalRadius}
+\end{equation}
+Here $a_*$ is the initial radius that maximises the linear inviscid response. In this model, the field strength affects the magnitude of the deformation but has no effect on the radius at which it is largest. Finite viscosity and the dependence of the electric traction on shape can both shift this radius.
+
+\noindent
+To examine how the predicted peak deformation varies with the initial radius, we take $\rho_c=\rho_d=1000~\mathrm{kg\,m^{-3}}$, $\mu_c=10~\mathrm{mPa\,s}$, $\mu_d=1~\mathrm{mPa\,s}$, $\gamma=25~\mathrm{mN\,m^{-1}}$ and $\varepsilon_c=2.2\varepsilon_0$, where $\varepsilon_0$ is the vacuum permittivity. These properties represent a water drop in oil with the two densities taken to be equal. We assume fast charging throughout the size range. At $1000~\mathrm{kV\,m^{-1}}$ the input ranges cover radii of $64$--$642~\mu\mathrm{m}$, with the static threshold at $262~\mu\mathrm{m}$.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/dropSize.pdf}
+\caption{Predicted effect of initial radius at fixed liquid properties. (a) Median peak deformation for three fixed pulse durations in milliseconds and for $T=10$ at each radius. Open circles mark interior maxima for $0.3$ and $1$ ms. Triangles on the baseline mark the corresponding inviscid radii from Equation~\eqref{eq:optimalRadius}. Curves are restricted to the input ranges and predicted peaks up to $0.4$. (b) First crossing of $D_s=0.2$ in dimensional time at three fields. Open circles mark minima. Shading shows pointwise bands in (a) and the span of their first crossings where both exist in (b).}
+\label{fig:dropSize}
+\end{figure}
+
+\noindent
+For a $1$ ms pulse, Figure~\ref{fig:dropSize}(a) gives a maximum of $0.171$ at a radius of $301~\mu\mathrm{m}$, compared with $0.134$ at the largest radius. The inviscid prediction of $318~\mu\mathrm{m}$ lies within the broad region from about $265$ to $346~\mu\mathrm{m}$ over which the median response reaches at least $98\%$ of its maximum. For $0.3$ ms the median reaches $0.060$ at $201~\mu\mathrm{m}$, with a corresponding region of $163$--$244~\mu\mathrm{m}$. The inviscid value of $142~\mu\mathrm{m}$ lies outside this region. The smaller drops have higher $\Oh$, so the inviscid approximation becomes less appropriate as the pulse shortens. The $98\%$ criterion indicates how much the radius can vary with little change in the predicted peak. The resulting range of radii is not a confidence interval.
+
+\noindent
+Evaluating the damped model on the same radius grid shifts the maximum from $142$ to $157~\mu\mathrm{m}$ at $0.3$ ms and from $318$ to $340~\mu\mathrm{m}$ at $1$ ms. Damping thus moves the maximum towards the GP estimate for the shorter pulse and away from it for the longer one. For the $1$ ms pulse, the inviscid model and the GP give similar radii but different peak deformations. The inviscid model gives a maximum deformation of $0.229$, compared with $0.183$ for the damped model and $0.171$ for the GP. An independent check of the predicted radius would require a series of simulations in which only the initial radius is varied.
+
+\noindent
+Figure~\ref{fig:dropSize}(b) shows how the shortest pulse duration required to reach $D_s=0.2$ varies with the initial drop radius. For each of 481 logarithmically spaced radii, the first crossing is obtained by interpolation on a 401-point grid in $\ln T$. At $750$, $1000$ and $1500~\mathrm{kV\,m^{-1}}$ the minimum predicted durations are $2.62$, $1.19$ and $0.40$ ms at radii of approximately $548$, $320$ and $151~\mu\mathrm{m}$, respectively. The corresponding capillary numbers lie between $0.24$ and $0.27$, and $T_s$ between $1.02$ and $1.08$. If both groups were constant, the radius would scale as $E^{-2}$ and the duration as $E^{-3}$. Doubling the field here reduces the predicted minimum duration by a factor of $6.5$. The Ohnesorge number varies with the radius, so the two scaling relations hold only approximately.
+
+\subsection{Scope of the predictions}
+\label{sec:disc_limits}
+
+\noindent
+For a drop initially at rest, the single-pulse solution also describes the start of a pulse train up to the application of the second pulse. If the second pulse starts after the time of the first maximum, the drop has already reached the peak deformation predicted for the isolated pulse. A subsequent pulse can reinforce or oppose residual motion, depending on phase \citep{vivacqua2016}. The dependence on $E^2\tp$ for a short isolated pulse therefore cannot determine the threshold for periodic excitation \citep{kostin2026a}.
+
+\noindent
+The calculations assume an isolated axisymmetric drop, equal densities, negligible gravity and abrupt switching. The second-mode frequency for unequal densities varies as $(3\rho_d+2\rho_c)^{-1/2}$ at fixed radius and interfacial tension \citep{lamb1932}. According to this linear relation, increasing the drop density by $20\%$ from the equal-density value reduces the frequency by $5.5\%$. Finite rise times, slower charging, neighbouring drops and changes in interfacial properties can alter the forcing. The results describe deformation within the sampled domain and do not predict rupture, coalescence efficiency or separator performance.

@@ -2,7 +2,7 @@
 """Figure of the peak deformation of drops of different sizes under the same pulse.
 
 Usage (from the repository root, after studies/07-pulseMap/surrogate.py):
-  .venv/bin/python manuscript/figures/scripts/plotDropSize.py
+  .venv/bin/python journal/figures/scripts/plotDropSize.py
 
 An example with fixed liquids, so that the radius of the drop is the only thing that changes.
 The values are chosen for illustration (water in an oil ten times as viscous) and are not taken
@@ -18,7 +18,7 @@ radii for which all groups are inside the ranges of the map are drawn.
       pulse of ten inertio-capillary times, with a band of one standard deviation of the model
   (b) longest pulse that keeps the peak deformation below 0.2, against the radius, for three
       fields
-Writes manuscript/figures/dropSize.pdf and prints the numbers quoted in the paper.
+Writes journal/figures/dropSize.pdf and prints the numbers quoted in the paper.
 """
 import json
 import os

@@ -1,0 +1,110 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Verification}
+\label{sec:verification}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent
+The curvature calculation is first assessed from the relaxation of a slightly deformed drop in the absence of an electric field. For a drop subjected to an electric pulse, we then examine the effects of cell size, conductivity ratio and domain size. Finally, we compare the deformation histories obtained with interDielectricFoam and Basilisk. Unless stated otherwise, the domain of Section~\ref{sec:method_domain} is used.
+
+\subsection{Surface tension with no field}
+\label{sec:ver_curvature}
+
+\noindent
+A drop with $\lambda = 1$ and $\Oh = 3.16$ is released from a slightly prolate shape with $D_0 = 0.049$ and no field. In creeping flow it returns to a sphere exponentially, with the time constant $\tau$ of Equation~\eqref{eq:tauES}. Figure~\ref{fig:curvatureCheck}(a) compares the computed deformation with this result at $40$ cells per radius.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/curvatureCheck.pdf}
+\caption{Deformation in the absence of an electric field for $\lambda = 1$ and $\Oh = 3.16$. (a) Relaxation of a slightly prolate drop at $40$ cells per radius. The results for the curvature of interFoam and the level-set curvature with $N = 15$ and $N = 40$ are compared with the creeping-flow solution. (b) Initially spherical drop at $40$ cells per radius for interFoam and at $20$ and $40$ cells per radius for the level set with $N = 40$. The level-set calculation at $40$ cells per radius ends at $0.7\,\tau$. Red denotes the curvature of interFoam and blue the level-set curvature with $N = 40$.}
+\label{fig:curvatureCheck}
+\end{figure}
+
+\noindent
+When the curvature is calculated from the volume fraction in interFoam, $D$ falls from $0.049$ to $0.038$ in $1.8\,\tau$. The creeping-flow prediction at that time is $0.0081$. Fitting an exponential with a constant offset to the computed deformation gives an asymptotic value of $0.034$. The computed deformation therefore decays too slowly. The record is too short to determine whether the drop eventually returns to a sphere. Relaxation depends on the small difference between the curvatures at the poles and at the equator. An error in either curvature affects the pressure difference that drives the flow. Errors in the pressure jump across the interface were also reported by \citet{deshpande2012} in a static two-dimensional test.
+
+\noindent
+With the level-set treatment, the fitted decay time depends on the number $N$ of re-distancing steps (Table~\ref{tab:ver_curvature}). At $N=15$ the fitted times exceed the creeping-flow prediction by $30\%$ and $41\%$ at 20 and 40 cells per radius, respectively. Increasing $N$ to 40 reduces the discrepancy to $2\%$ or less at both resolutions. The differences between the two methods include the effects of both curvature and the distribution of the surface tension force, as described in Section~\ref{sec:method_tension}.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Relaxation of a slightly deformed drop with no field, for $\lambda = 1$ and $\Oh = 3.16$. Ratio of the time constant fitted over $1.8\,\tau$ to the time constant $\tau$ of Equation~\eqref{eq:tauES}. For interFoam a single exponential with zero offset provides a poor description of the decay.}
+\label{tab:ver_curvature}
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{l c c c}
+\toprule
+Curvature & Cells per radius & Steps $N$ & Fitted time constant / $\tau$ \\
+\midrule
+interFoam & $40$ &  & Not reported \\
+Level set & $20$ & $15$ & $1.30$ \\
+Level set & $40$ & $15$ & $1.41$ \\
+Level set & $20$ & $40$ & $0.98$ \\
+Level set & $40$ & $40$ & $1.02$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+Figure~\ref{fig:curvatureCheck}(b) shows a drop that starts as a sphere. With the curvature calculated by interFoam, the deformation reaches $0.002$ after $0.9\,\tau$ and is still growing. With the level-set curvature and $N = 40$ the deformation stays below $7\times10^{-4}$ in magnitude at $20$ cells per radius and below $2.1\times10^{-4}$ at $40$.
+
+\subsection{Response to a field}
+\label{sec:ver_forced}
+
+\noindent
+The effect of the numerical parameters is examined for the inertial pulse of Section~\ref{sec:pd_response}, with $\CaE = 0.4$, $\Oh = 0.1$, $\lambda = 0.1$ and $\tp = 1.25\,\tic$. The half-length of the drop reaches $1.80\,a$, placing the poles close to the edge of the uniform mesh. The cell size, conductivity ratio and distance to the boundaries are varied separately (Table~\ref{tab:ver_pulse}).
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Test pulse with $\CaE = 0.4$, $\Oh = 0.1$, $\lambda = 0.1$ and $\tp = 1.25\,\tic$. The deformation at the end of the pulse, the peak deformation and the time of the peak are compared for three cell sizes, three conductivity ratios and two domain sizes. The electrodes and the outer radial boundary are equidistant from the drop centre.}
+\label{tab:ver_pulse}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{c c c c c c}
+\toprule
+Cells per radius & $K_d/K_c$ & Electrodes at & $D(\tp)$ & $D_{\max}$ & Time of the peak, $t/\tic$ \\
+\midrule
+$20$ & $10^4$ & $10a$ & $0.360$ & $0.427$ & $1.75$ \\
+$30$ & $10^4$ & $10a$ & $0.368$ & $0.440$ & $1.85$ \\
+$40$ & $10^4$ & $10a$ & $0.374$ & $0.445$ & $1.80$ \\
+$30$ & $10^3$ & $10a$ & $0.366$ & $0.435$ & $1.90$ \\
+$30$ & $10^5$ & $10a$ & $0.369$ & $0.441$ & $1.85$ \\
+$30$ & $10^4$ & $20a$ & $0.368$ & $0.439$ & $1.85$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The peak deformation rises by $0.013$ from $20$ to $30$ cells per radius, and by $0.005$ from $30$ to $40$. The deformation at the end of the pulse follows the same trend. In the three runs the peak is reached between $1.75\,\tic$ and $1.85\,\tic$. The runs of Section~\ref{sec:peakDeformation} use $40$ cells per radius.
+
+\noindent
+At 30 cells per radius, raising $K_d/K_c$ from $10^3$ to $10^4$ changes the peak by $0.005$. Increasing it further to $10^5$ changes the peak by only $0.001$. Doubling the distance to the outer boundaries changes the peak by $-0.001$. None of these changes exceeds the increase in peak deformation obtained by refining the mesh from 30 to 40 cells per radius. The tests support the conducting approximation for this pulse.
+
+\noindent
+For a steady field with $\CaE=0.1$, the spheroidal approximation of \citet{taylor1964} gives $D=0.0694$. At $t=12\,\tic$, with $\Oh=0.5$ and $\lambda=1$, the computed values are $0.0694$, $0.0656$ and $0.0689$ at 20, 30 and 40 cells per radius. The deformation first decreases and then increases with mesh refinement, so the order of convergence cannot be estimated reliably. We use the spread of approximately $0.004$ as a reference when assessing small changes in deformation.
+
+\noindent
+For drops of high electrical conductivity, \citet[Table~2]{haYang2000} reported an average critical electric capillary number of $0.214$ over experiments NN1--NN7, compared with the steady theoretical range of about $0.204$--$0.21$ discussed above. These measurements refer to the loss of equilibrium in a steady field. No experimental comparison was made in the present work for the peak deformation following a single pulse.
+
+\subsection{Comparison with an independent solver}
+\label{sec:crosscode}
+
+\noindent
+We computed both pulses of Section~\ref{sec:pd_response} with Basilisk (\url{https://basilisk.fr}). This solver uses adaptive quadtree refinement, geometric volume-of-fluid advection, height-function curvature \citep{popinet2009} and a charge-conservative electric scheme \citep{lopezHerrera2011}. We matched the dimensionless groups, electrical properties and electrode spacing. Basilisk uses mid-plane symmetry and a cell size of approximately $a/51$ near the interface. At the outer radial boundary it prescribes the undisturbed potential and zero normal flux, whereas the OpenFOAM domain uses zero normal gradients of potential and velocity. Figure~\ref{fig:codeComparison} uses $L$ and the equatorial radius $B$ measured from the Basilisk interfaces stored every $0.5\,\tic$.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/codeComparison.pdf}
+\caption{Deformation against time for two pulses with $\CaE = 0.4$ and $\lambda = 0.1$, computed with interDielectricFoam at $40$ cells per radius and with Basilisk at $51$ cells per radius. (a) $\Oh = 0.1$ and $\tp = 1.25\,\tic$. (b) $\Oh = 1$ and $\tp = 3\,\tic$. The Basilisk values are measured on the interfaces stored every $0.5\,\tic$. The field is on in the shaded interval.}
+\label{fig:codeComparison}
+\end{figure}
+
+\noindent
+For the viscous pulse, the difference in deformation is less than $0.005$ at each time for which both solvers stored the interface. Both give a deformation of $0.340$ at the end of the pulse. For the inertial pulse the two codes agree within $0.005$ up to $t = 1.0\,\tic$. Basilisk gives the larger deformation afterwards. The difference is $0.011$ at $1.5\,\tic$ and $0.019$ at $2.0\,\tic$, on either side of the peak, and it grows to $0.037$ at $3.0\,\tic$, where the deformation falls steeply. The drop starts to retract earlier in interDielectricFoam than in Basilisk. Its half-length at $2.0\,\tic$ is $1.72\,a$, against $1.76\,a$ in Basilisk.
+
+\noindent
+Basilisk also records the half-length and the largest radius of the drop every $0.05\,\tic$. For the viscous pulse, the largest radius coincides with the equatorial radius at $x = 0$ in every stored profile. The peak deformation obtained from this record is $0.347$ at $3.15\,\tic$, in agreement with interDielectricFoam. In the inertial case the stored interfaces at $2.0\,\tic$ and $2.5\,\tic$ are thinner at the middle of the drop than near its ends. Substituting the largest radius for $B$ in Equation~\eqref{eq:deformation} therefore gives a lower bound on the deformation. The maximum of this lower bound is $0.460$ at $1.85\,\tic$. The peak obtained with interDielectricFoam is $0.445$ at $1.80\,\tic$.
+
+\noindent
+The difference of about $0.02$ near the inertial peak exceeds the $0.005$ change between the two finest OpenFOAM meshes. The comparison includes differences in resolution, interface treatment, boundary conditions and the timing of the response. The difference between the two solutions is specific to this pulse. The interpolation errors reported in the following section are calculated relative to the interDielectricFoam results.

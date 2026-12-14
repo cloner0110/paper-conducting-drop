@@ -135,7 +135,7 @@ for ds in (0.1, 0.2, 0.3):
     print("  D_s %.1f: %s" % (ds, "  ".join("%.1f" % v for v in res)))
 
 # peak deformation of the runs against the product Ca_E t_p/t_ic (no regression model);
-# the same numbers are printed by manuscript/figures/scripts/plotImpulse.py
+# the same numbers are printed by journal/figures/scripts/plotImpulse.py
 after = inside & (tmax > X[:, 3])
 prod = X[:, 0] * X[:, 3]
 print("runs with the peak after the pulse: %d; ratio D_max/(Ca_E t_p/t_ic) in bands of Oh:" % after.sum())

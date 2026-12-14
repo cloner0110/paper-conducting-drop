@@ -1,0 +1,32 @@
+\section{Introduction}
+\label{sec:introduction}
+
+\noindent
+In the separation of water from oil, an electric field promotes collisions and coalescence of the water drops. The larger drops settle more rapidly \citep{eow2001,mhatre2015}. At high field strengths, the drops may break up. For example, \citet{vivacqua2015} observed a decrease in the mean drop size when a field of $400~\mathrm{kV\,m^{-1}}$ was applied to trains of water drops in sunflower oil. Shortening the electric pulse limits the deformation. However, owing to the inertia of the two liquids, the drop may continue to elongate after the field is removed. A measurement at the end of the pulse may therefore underestimate the maximum deformation.
+
+\noindent
+For periodic electric pulses, \citet{bailesDowling1985} found that the coalescence rate depended on the amplitude, waveform, duty cycle and frequency of the applied voltage. In experiments with water drops in sunflower oil, \citet{mousavi2014} found that the volume of secondary droplets left after coalescence decreased with increasing frequency. They attributed part of this effect to the capillary motion during the interval between pulses. For an isolated drop, \citet{shahmoradi2023} found that the field required for disintegration increased with frequency. \citet{li2017} found numerically that the deformation followed the applied field at low frequencies. At high frequencies, the deformation approached that obtained with a constant field of the same root-mean-square strength. For a given duty cycle, increasing the frequency shortens both the pulse and the time available for the drop to relax between successive pulses.
+
+\noindent
+\citet{taylor1964} approximated the shape of a conducting drop in a steady electric field by a spheroid. At the limiting field strength, the length of the spheroid was about $1.9$ times its breadth. Using boundary-integral methods, \citet{dubashMestel2007jfm} and \citet{wangMaSiegel2019} found that the steady solution ceased to exist at an electric capillary number of approximately $0.21$. \citet{haYang2000} showed experimentally that the conducting approximation described the equilibrium deformation of drops with high electrical conductivity in insulating liquids. When the applied field is only slightly above the critical value, the drop may take a long time to break up \citep{dubashMestel2007critical}. The shapes preceding breakup depend on the field strength and the viscosity ratio and include drops with pointed tips and lobes \citep{dubashMestel2007breakup,karyappa2014}. In volume-of-fluid calculations, thin threads and sheets may rupture when their thickness becomes comparable to the cell size \citep{chirco2022}. We therefore restrict the analysis to intact drops for which the peak deformation can be determined.
+
+\noindent
+In creeping flow, a slightly deformed drop approaches its equilibrium shape exponentially, with a relaxation time \citep{esmaeeliSharifi2011}
+\begin{equation}
+\tau=\frac{\mu_c a}{\gamma}
+\frac{(19\lambda+16)(2\lambda+3)}{40(\lambda+1)} ,
+\label{eq:tauES}
+\end{equation}
+where $a$ is the initial radius, $\mu_c$ the viscosity of the surrounding liquid, $\gamma$ the interfacial tension and $\lambda$ the ratio of drop to surrounding viscosity. At low viscosities, the liquid may still be moving towards the poles when the drop reaches its equilibrium length. As a result, the deformation can exceed the steady value \citep{lanauze2013,nganguia2016,esmaeeliBehjatian2020}. \citet{he2017} studied the response of water drops in oil to a steady electric field both experimentally and theoretically. \citet{vivacqua2016} treated the drop as a forced, damped oscillator under periodic forcing and related its damping ratio to the Ohnesorge number.
+
+\noindent
+\citet{lanauze2016} investigated the relaxation of weakly conducting drops after removing a steady field. In one of their creeping-flow simulations, the drop broke up by end pinching after the field was removed. \citet{stoneBentleyLeal1986} observed that an elongated drop could also break up after the flow stretching it was stopped. \citet{stoneLeal1989subcritical} reduced the flow to a subcritical value. They found that the subsequent motion depended on the deformation of the drop when the flow was reduced. When inertia is appreciable, both the shape of the drop and the velocity of the liquids at the end of the pulse affect the subsequent deformation.
+
+\noindent
+Using numerical simulations, \citet{kostin2024} and \citet{kostin2026a} determined the field for irreversible deformation under periodic pulses. They related the transition between low and high frequencies to the period of oscillation and the Ohnesorge number. \citet{chirkov2022} examined how switching off the voltage at or just before contact affected the coalescence of two drops. \citet{sengupta2020} showed that random fluctuations in field strength could cause breakup even when the mean field was below the critical value for a steady field. For a drop initially at rest, it remains unclear how the strength and duration of a single pulse affect the maximum deformation reached during the pulse and the subsequent relaxation.
+
+\noindent
+Existing methods couple charge transport to interface advection through level-set and volume-of-fluid schemes \citep{tomar2007,lopezHerrera2011}. Implementations in OpenFOAM have been tested against analytical drop deformations and applied to electrowetting \citep{limaDavila2014,roghair2015}. Agreement with the steady shape does not establish how accurately the rate of relaxation is predicted. We therefore compare the computed and analytical relaxation rates for a slightly deformed drop in the absence of an electric field.
+
+\noindent
+In the present work, the deformation of a conducting drop subjected to a single rectangular electric pulse is investigated numerically. The results of the axisymmetric simulations are compared with those of an independent solver for two pulses. Gaussian-process regression is used to estimate the peak deformation and the pulse duration required to reach a prescribed deformation. The predicted peaks are compared with simulations excluded from the fit. A linear model of the drop oscillations is then used to examine the dependence of the peak deformation on the electric impulse. Finally, the initial radius for which the deformation is largest is determined for a given field strength and pulse duration.
